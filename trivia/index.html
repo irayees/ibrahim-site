@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trivia 250 — Family-Friendly Trivia Challenge</title>
+  <title>Trivia 300: Lo-Fi &amp; Trivia Lounge</title>
   <!-- Load Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,51 +32,131 @@
               '40%': { transform: 'translateX(5px)' },
               '60%': { transform: 'translateX(-4px)' },
               '80%': { transform: 'translateX(4px)' },
+            },
+            eqBar1: {
+              '0%, 100%': { height: '28%' },
+              '50%': { height: '95%' },
+            },
+            eqBar2: {
+              '0%, 100%': { height: '85%' },
+              '50%': { height: '30%' },
+            },
+            eqBar3: {
+              '0%, 100%': { height: '42%' },
+              '50%': { height: '100%' },
+            },
+            eqBar4: {
+              '0%, 100%': { height: '70%' },
+              '50%': { height: '25%' },
             }
           },
           animation: {
             'fade-slide': 'fadeSlideIn 0.28s ease-out forwards',
             'pop-in': 'popIn 0.25s ease-out forwards',
             'shake': 'shake 0.35s ease-in-out',
+            'eq-1': 'eqBar1 0.85s ease-in-out infinite',
+            'eq-2': 'eqBar2 0.68s ease-in-out infinite',
+            'eq-3': 'eqBar3 0.92s ease-in-out infinite',
+            'eq-4': 'eqBar4 0.75s ease-in-out infinite',
           }
         }
       }
     };
   </script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-slate-50 to-amber-50/60 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen bg-gradient-to-br from-amber-50/80 via-stone-50 to-indigo-50/80 text-stone-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- Main App Container -->
-  <div class="min-h-screen flex flex-col justify-between max-w-3xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+  <!-- Main Responsive Wrapper -->
+  <div class="min-h-screen flex flex-col justify-between max-w-4xl mx-auto px-4 py-4 sm:px-6 sm:py-7">
 
-    <!-- Top Navigation / Brand Bar -->
-    <header class="flex items-center justify-between gap-3 mb-5">
+    <!-- =========================================================
+         TOP HEADER WITH BUILT-IN LO-FI MUSIC PLAYER BAR
+    ========================================================= -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
+      <!-- Brand Logo / Home Button -->
       <button
         id="brand-home-btn"
         type="button"
-        class="inline-flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl p-1 -ml-1"
-        title="Return to Start Screen"
+        class="inline-flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl p-1 -ml-1 self-start cursor-pointer"
+        title="Return to Lounge Start Screen"
       >
-        <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-indigo-700 transition-colors">
-          250
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:from-indigo-700 group-hover:to-violet-700 transition-all">
+          300
         </span>
         <div>
-          <span class="block font-extrabold text-slate-900 tracking-tight text-lg leading-tight">Trivia 250</span>
-          <span class="block text-xs font-medium text-slate-500">Family Edition</span>
+          <span class="block font-extrabold text-stone-900 tracking-tight text-base sm:text-lg leading-tight">
+            Trivia 300
+          </span>
+          <span class="block text-xs font-medium text-amber-700">
+            Lo-Fi &amp; Trivia Lounge
+          </span>
         </div>
       </button>
 
-      <div class="flex items-center gap-2">
-        <!-- Sound Effects Toggle -->
+      <!-- Compact Lo-Fi Chillhop Synthesizer Bar -->
+      <div
+        class="flex flex-wrap items-center gap-2 bg-white/95 backdrop-blur-xs border border-stone-200/90 rounded-2xl px-3 py-2 shadow-sm"
+        role="region"
+        aria-label="Lo-Fi Background Music Player"
+      >
+        <!-- Play / Pause Lo-Fi Button + Equalizer Bars -->
         <button
-          id="sound-toggle-btn"
+          id="music-toggle-btn"
           type="button"
-          aria-label="Toggle sound effects"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 hover:bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 text-xs font-semibold shadow-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/80 text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          title="Play or Pause Lo-Fi Chillhop Beat (Shortcut: M)"
         >
-          <span id="sound-icon" aria-hidden="true">🔊</span>
-          <span id="sound-label" class="hidden sm:inline">Sound On</span>
+          <span id="music-play-icon" class="text-xs" aria-hidden="true">▶</span>
+          <!-- Animated Equalizer Bars -->
+          <span id="eq-bars" class="inline-flex items-end gap-[2px] h-3.5 w-3.5" aria-hidden="true">
+            <span class="eq-bar w-[2.5px] h-[35%] bg-indigo-500 rounded-full transition-all"></span>
+            <span class="eq-bar w-[2.5px] h-[65%] bg-indigo-600 rounded-full transition-all"></span>
+            <span class="eq-bar w-[2.5px] h-[45%] bg-violet-500 rounded-full transition-all"></span>
+            <span class="eq-bar w-[2.5px] h-[55%] bg-indigo-500 rounded-full transition-all"></span>
+          </span>
+          <span id="music-status-text">Lo-Fi Off</span>
         </button>
+
+        <!-- Track Vibe Selector -->
+        <div class="relative">
+          <label for="lofi-track-select" class="sr-only">Select Lo-Fi Track</label>
+          <select
+            id="lofi-track-select"
+            class="appearance-none bg-stone-100/90 hover:bg-stone-200/70 border border-stone-200 rounded-xl pl-2.5 pr-7 py-1.5 text-xs font-semibold text-stone-700 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <option value="midnight">🌙 Midnight Study</option>
+            <option value="tokyo">🌧️ Rainy Tokyo</option>
+            <option value="pitlane">🏎️ Sunset Pitlane</option>
+          </select>
+          <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-stone-500" aria-hidden="true">▼</span>
+        </div>
+
+        <!-- Dusty Vinyl Crackle Toggle -->
+        <button
+          id="vinyl-toggle-btn"
+          type="button"
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 text-amber-800 border border-amber-200/80 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          title="Toggle warm vinyl record crackle"
+        >
+          <span id="vinyl-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span>Vinyl</span>
+        </button>
+
+        <!-- Volume Slider -->
+        <div class="inline-flex items-center gap-1.5 pl-1">
+          <span id="volume-icon" class="text-xs text-stone-500 select-none" aria-hidden="true">🔉</span>
+          <label for="lofi-volume-slider" class="sr-only">Lo-Fi Volume</label>
+          <input
+            id="lofi-volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="38"
+            class="w-16 sm:w-20 h-1.5 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+            title="Adjust Lo-Fi music volume"
+          />
+        </div>
       </div>
     </header>
 
@@ -84,81 +164,76 @@
     <main class="flex-1 flex flex-col justify-center">
 
       <!-- =========================================================
-           SCREEN 1: START SCREEN
+           SCREEN 1: START SCREEN (LOUNGE LOBBY)
       ========================================================= -->
       <section id="start-screen" class="animate-fade-slide">
-        <div class="bg-white rounded-3xl shadow-xl shadow-indigo-950/5 border border-slate-200/70 p-6 sm:p-10 text-center">
-          <!-- Decorative Pill -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
-            <span>✨</span>
-            <span id="bank-count-badge">250 Verified Questions</span>
+        <div class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-xl shadow-indigo-950/5 border border-stone-200/80 p-6 sm:p-9 text-center">
+          <!-- Decorative Lounge Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold uppercase tracking-wider mb-4">
+            <span>🎧</span>
+            <span id="bank-count-badge">310 Verified Questions • Chillhop Beats</span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
-            Trivia 250
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 mb-3">
+            Trivia 300
           </h1>
-          <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto mb-7 leading-relaxed">
-            250 family-friendly questions across 12 mixed categories
+          <p class="text-sm sm:text-lg text-stone-600 max-w-2xl mx-auto mb-6 leading-relaxed">
+            Settle into the <span class="font-semibold text-stone-800">Lo-Fi &amp; Trivia Lounge</span> with 310 family-friendly questions covering 2026 Formula 1, 2023–2025 NBA/WNBA, Cryptography, USA &amp; World Geography, Gen Z Slang, Pop Culture, and more.
           </p>
 
-          <!-- 12 Categories Showcase Pills -->
-          <div class="flex flex-wrap justify-center gap-2 max-w-2xl mx-auto mb-8">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/70">🌍 Geography</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-50 text-pink-700 border border-pink-200/70">✨ Pop Culture</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200/70">🔥 Gen Z &amp; Alpha Slang</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70">🏛️ History</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">🚀 Science &amp; Space</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">🐾 Animals &amp; Nature</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/70">🎬 Movies &amp; TV</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/70">🎵 Music</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200/70">🎮 Video Games &amp; Tech</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200/70">🍕 Food &amp; Drinks</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-lime-50 text-lime-800 border border-lime-200/70">🏆 Sports &amp; Games</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200/70">📚 Literature &amp; Mythology</span>
-          </div>
-
           <!-- Round Length Selector -->
-          <div class="mb-8">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-              Choose Round Length
+          <div class="mb-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2.5">
+              1. Choose Round Length
             </p>
-            <div id="length-pills" class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/70" role="radiogroup" aria-label="Round length">
+            <div id="length-pills" class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-stone-100/90 border border-stone-200/80" role="radiogroup" aria-label="Round length">
               <button
                 type="button"
-                data-length="250"
-                class="length-pill px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm"
+                data-length="all"
+                id="all-length-pill"
+                class="length-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm cursor-pointer"
               >
-                All 250
+                All Mixed (310)
               </button>
               <button
                 type="button"
                 data-length="15"
-                class="length-pill px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all"
+                class="length-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 hover:bg-white/80 transition-all cursor-pointer"
               >
                 Quick 15
               </button>
               <button
                 type="button"
                 data-length="30"
-                class="length-pill px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all"
+                class="length-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 hover:bg-white/80 transition-all cursor-pointer"
               >
                 Classic 30
               </button>
               <button
                 type="button"
                 data-length="100"
-                class="length-pill px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all"
+                class="length-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 hover:bg-white/80 transition-all cursor-pointer"
               >
                 Marathon 100
               </button>
             </div>
           </div>
 
-          <!-- Prominent Play Button -->
+          <!-- Optional Category Filter Pills (Defaults to All Categories Mixed) -->
+          <div class="mb-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2.5">
+              2. Category Mix <span class="font-normal normal-case text-stone-400">(Default: All Mixed)</span>
+            </p>
+            <div id="category-filter-pills" class="flex flex-wrap justify-center gap-1.5 max-w-3xl mx-auto">
+              <!-- Category filter pills populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Bold Play Button -->
           <button
             id="play-btn"
             type="button"
-            class="w-full sm:w-auto sm:min-w-[260px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-lg shadow-lg shadow-indigo-600/25 transition-all cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+            class="w-full sm:w-auto sm:min-w-[270px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-lg shadow-lg shadow-indigo-600/25 transition-all cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
           >
             <span>Play</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -166,8 +241,12 @@
             </svg>
           </button>
 
-          <p class="mt-4 text-xs text-slate-400">
-            Tip: Use keys <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-slate-600">A–D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-slate-600">1–4</kbd> to answer and <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-slate-600">Enter</kbd> to continue
+          <p class="mt-4 text-xs text-stone-400">
+            Lo-Fi beats start softly when you press Play • Keys:
+            <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">A–D</kbd> /
+            <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">1–4</kbd> answer,
+            <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">Enter</kbd> next,
+            <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">M</kbd> music
           </p>
         </div>
       </section>
@@ -177,12 +256,12 @@
       ========================================================= -->
       <section id="game-screen" class="hidden">
         <!-- Game Stats & Controls Header -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 mb-4">
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl shadow-sm border border-stone-200/80 p-4 mb-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <!-- Question Counter & Category Badge -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <span id="question-counter" class="text-sm sm:text-base font-extrabold text-slate-900">
-                Question 1 / 250
+              <span id="question-counter" class="text-sm sm:text-base font-extrabold text-stone-900">
+                Question 1 / 310
               </span>
               <span id="category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
                 Category
@@ -190,7 +269,7 @@
             </div>
 
             <!-- Score, Streak & Finish Early -->
-            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+            <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
               <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-800 text-xs sm:text-sm font-bold">
                 <span>Score:</span>
                 <span id="score-display">0</span>
@@ -203,58 +282,58 @@
               <button
                 id="finish-early-btn"
                 type="button"
-                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200/80 hover:border-rose-200 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 text-stone-600 hover:text-rose-700 border border-stone-200/80 hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
               >
                 Finish Early
               </button>
             </div>
           </div>
 
-          <!-- Inline Finish Early Confirmation Bar (Zero browser confirm() dialogs) -->
-          <div id="finish-confirm-bar" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="font-medium text-slate-700">End this round early and view your current stats?</span>
+          <!-- Inline Finish Early Confirmation Bar -->
+          <div id="finish-confirm-bar" class="hidden mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <span class="font-medium text-stone-700">End this round early and view your current stats?</span>
             <div class="flex items-center gap-2">
               <button
                 id="confirm-finish-yes"
                 type="button"
-                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold transition-colors"
+                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold transition-colors cursor-pointer"
               >
                 Yes, See Results
               </button>
               <button
                 id="confirm-finish-no"
                 type="button"
-                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors"
+                class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold transition-colors cursor-pointer"
               >
                 Keep Playing
               </button>
             </div>
           </div>
 
-          <!-- Progress Bar -->
-          <div class="mt-3 w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0.4%"></div>
+          <!-- Smooth Progress Bar -->
+          <div class="mt-3 w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-violet-500 rounded-full transition-all duration-300" style="width: 0.4%"></div>
           </div>
         </div>
 
         <!-- Question Card -->
-        <div id="question-card" class="bg-white rounded-3xl shadow-xl shadow-indigo-950/5 border border-slate-200/70 p-6 sm:p-8 animate-fade-slide">
-          <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-6">
+        <div id="question-card" class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-xl shadow-indigo-950/5 border border-stone-200/80 p-6 sm:p-8 animate-fade-slide">
+          <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-stone-900 leading-snug mb-6">
             Loading question...
           </h2>
 
-          <!-- 4 Options Stack -->
+          <!-- 4 Large Clickable Option Buttons (A, B, C, D) -->
           <div id="options-container" class="flex flex-col gap-3">
             <!-- Option buttons injected dynamically -->
           </div>
 
           <!-- Instant Feedback Banner & Next Button -->
-          <div id="feedback-area" class="hidden mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pop-in">
+          <div id="feedback-area" class="hidden mt-6 pt-5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pop-in">
             <div class="flex items-start sm:items-center gap-3">
-              <span id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold shrink-0"></span>
+              <span id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold shrink-0"></span>
               <div>
-                <p id="feedback-title" class="font-bold text-sm sm:text-base text-slate-900"></p>
-                <p id="feedback-subtitle" class="text-xs sm:text-sm text-slate-500"></p>
+                <p id="feedback-title" class="font-bold text-sm sm:text-base text-stone-900"></p>
+                <p id="feedback-subtitle" class="text-xs sm:text-sm text-stone-500"></p>
               </div>
             </div>
 
@@ -276,26 +355,26 @@
            SCREEN 3: RESULTS SCREEN
       ========================================================= -->
       <section id="results-screen" class="hidden animate-fade-slide">
-        <div class="bg-white rounded-3xl shadow-xl shadow-indigo-950/5 border border-slate-200/70 p-6 sm:p-10 text-center">
-          <div id="rank-emoji" class="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-4xl mx-auto mb-4">
+        <div class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-xl shadow-indigo-950/5 border border-stone-200/80 p-6 sm:p-10 text-center">
+          <div id="rank-emoji" class="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-4xl mx-auto mb-4">
             🏆
           </div>
 
           <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
-            Your Trivia Rank
+            Lounge Session Complete
           </p>
-          <h2 id="rank-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+          <h2 id="rank-title" class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-2">
             Trivia Champion
           </h2>
-          <p id="rank-description" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto mb-7">
+          <p id="rank-description" class="text-sm sm:text-base text-stone-600 max-w-md mx-auto mb-7">
             Awesome job tackling the trivia challenge!
           </p>
 
           <!-- Key Stats Grid -->
           <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-              <span class="block text-xs font-semibold text-slate-500 mb-1">Final Score</span>
-              <span id="result-score" class="text-xl sm:text-2xl font-extrabold text-slate-900">0 / 0</span>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/70">
+              <span class="block text-xs font-semibold text-stone-500 mb-1">Final Score</span>
+              <span id="result-score" class="text-xl sm:text-2xl font-extrabold text-stone-900">0 / 0</span>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
               <span class="block text-xs font-semibold text-emerald-700 mb-1">Accuracy</span>
@@ -309,7 +388,7 @@
 
           <!-- Category Breakdown -->
           <div id="category-breakdown-wrapper" class="text-left max-w-xl mx-auto mb-8">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3 text-center">
               Category Breakdown
             </h3>
             <div id="category-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -333,9 +412,9 @@
             <button
               id="change-length-btn"
               type="button"
-              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-base transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-bold text-base transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
             >
-              Change Round Length
+              Back to Lounge
             </button>
           </div>
         </div>
@@ -344,49 +423,68 @@
     </main>
 
     <!-- Subtle Footer -->
-    <footer class="mt-6 text-center text-xs text-slate-400">
-      Trivia 250 • All 250 questions verified &amp; family-friendly
+    <footer class="mt-6 text-center text-xs text-stone-400">
+      Trivia 300: Lo-Fi &amp; Trivia Lounge • Built-in Web Audio Chillhop Synthesizer • 310 Verified Questions
     </footer>
   </div>
 
   <script>
     /**
      * =========================================================================
-     * COMPLETE BANK OF 250 UNIQUE, VERIFIED, FAMILY-FRIENDLY TRIVIA QUESTIONS
-     * Mixed across 12 categories:
-     *   1. Geography (21)
-     *   2. Pop Culture (21)
-     *   3. Gen Z & Alpha Slang (21)
-     *   4. History (21)
-     *   5. Science & Space (21)
-     *   6. Animals & Nature (21)
-     *   7. Movies & TV (21)
-     *   8. Music (21)
-     *   9. Video Games & Tech (21)
-     *  10. Food & Drinks (21)
-     *  11. Sports & Games (20)
-     *  12. Literature & Mythology (20)
-     * Total = 250 questions
+     * COMPLETE BANK OF 310 VERIFIED, FAMILY-FRIENDLY TRIVIA QUESTIONS
+     * Mixed across 13 categories:
+     *   - Formula 1 (48 questions — heavily featuring 2026 season + classics)
+     *   - Basketball (42 questions — heavily featuring 2023–2025 NBA & WNBA)
+     *   - Cryptography (36 questions — niche & historical cryptography)
+     *   - Geography (52 questions — heavy USA + global geography)
+     *   - Gen Z & Alpha Slang (16 questions)
+     *   - Pop Culture (15 questions)
+     *   - History (15 questions)
+     *   - Science & Space (15 questions)
+     *   - Animals & Nature (15 questions)
+     *   - Movies & TV (14 questions)
+     *   - Music (14 questions)
+     *   - Food & Drinks (14 questions)
+     *   - Literature & Mythology (14 questions)
+     * Total = 310 questions
      * =========================================================================
      */
     const QUESTIONS = [
-      // --- Round-Robin Batch 1 (1–12) ---
+      // --- Interleaved Batch 1 (1–13) ---
       {
-        category: "Geography",
-        q: "What is the largest ocean on Earth?",
-        options: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"],
+        category: "Formula 1",
+        q: "Who won the 2026 Formula 1 World Drivers' Championship driving the Mercedes #12?",
+        options: ["Kimi Antonelli", "George Russell", "Lando Norris", "Charles Leclerc"],
         answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "Which annual fashion fundraising gala is held at the Metropolitan Museum of Art in New York City?",
-        options: ["The Cannes Gala", "The Met Gala", "The Soho Ball", "The Gramercy Gala"],
+        category: "Basketball",
+        q: "Which team won the 2025 NBA Championship, defeating the Indiana Pacers in a thrilling 7-game Finals?",
+        options: ["Boston Celtics", "Oklahoma City Thunder", "Denver Nuggets", "Minnesota Timberwolves"],
         answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which post-quantum key-encapsulation standard (formerly CRYSTALS-Kyber) was standardized by NIST in FIPS 203?",
+        options: ["ML-KEM", "SLH-DSA", "ChaCha20", "Blowfish"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which tiny U.S. community in Washington State sits on a peninsula reachable by land only by driving through British Columbia, Canada?",
+        options: ["Point Roberts", "Friday Harbor", "Bellingham", "Neah Bay"],
+        answer: 0
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "In Gen Z slang, what does 'rizz' refer to?",
         options: ["Extreme tiredness", "Charisma or charm", "Loud laughter", "Fast running speed"],
+        answer: 1
+      },
+      {
+        category: "Pop Culture",
+        q: "Which annual fashion fundraising gala is held at the Metropolitan Museum of Art in New York City?",
+        options: ["The Cannes Gala", "The Met Gala", "The Soho Ball", "The Gramercy Gala"],
         answer: 1
       },
       {
@@ -420,22 +518,10 @@
         answer: 0
       },
       {
-        category: "Video Games & Tech",
-        q: "What is the best-selling video game of all time, featuring blocky worlds and Creepers?",
-        options: ["Terraria", "Minecraft", "Roblox", "Fortnite"],
-        answer: 1
-      },
-      {
         category: "Food & Drinks",
         q: "Which country is the birthplace of traditional pizza and pasta?",
         options: ["Italy", "Spain", "Greece", "France"],
         answer: 0
-      },
-      {
-        category: "Sports & Games",
-        q: "How many players from one team are on the field at a time in a standard soccer match?",
-        options: ["9", "11", "13", "7"],
-        answer: 1
       },
       {
         category: "Literature & Mythology",
@@ -444,24 +530,42 @@
         answer: 0
       },
 
-      // --- Round-Robin Batch 2 (13–24) ---
+      // --- Interleaved Batch 2 (14–26) ---
       {
-        category: "Geography",
-        q: "Which country is home to the kangaroo and the Great Barrier Reef?",
-        options: ["New Zealand", "Australia", "South Africa", "Brazil"],
+        category: "Formula 1",
+        q: "Which constructor captured the 2026 Formula 1 World Constructors' Championship with its F1 W17 car?",
+        options: ["Ferrari", "McLaren", "Mercedes", "Red Bull Racing"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Who won both the 2024–25 NBA Regular-Season MVP and the 2025 NBA Finals MVP for the Oklahoma City Thunder?",
+        options: ["Jalen Williams", "Chet Holmgren", "Shai Gilgeous-Alexander", "Tyrese Haliburton"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "Why does Electronic Codebook (ECB) block cipher mode famously fail to hide patterns in images like the 'ECB penguin'?",
+        options: ["It uses no secret key", "Identical plaintext blocks always encrypt to identical ciphertext blocks", "It compresses pixels before encrypting", "It only encrypts every second pixel"],
         answer: 1
       },
       {
-        category: "Pop Culture",
-        q: "What color carpeting is famously rolled out for celebrities at the Academy Awards?",
-        options: ["Red", "Royal blue", "Gold", "Emerald green"],
-        answer: 0
+        category: "Geography",
+        q: "What is the capital city of Nevada?",
+        options: ["Las Vegas", "Reno", "Carson City", "Henderson"],
+        answer: 2
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "If someone says 'no cap' at the end of a statement, what do they mean?",
         options: ["No lie / for real", "No hat allowed", "No limit", "No worries"],
         answer: 0
+      },
+      {
+        category: "Pop Culture",
+        q: "Which pop superstar launched the record-breaking 'Eras Tour' in 2023?",
+        options: ["Katy Perry", "Ariana Grande", "Dua Lipa", "Taylor Swift"],
+        answer: 3
       },
       {
         category: "History",
@@ -483,9 +587,9 @@
       },
       {
         category: "Movies & TV",
-        q: "Who lives in a pineapple under the sea in Bikini Bottom?",
-        options: ["SpongeBob SquarePants", "Patrick Star", "Squidward Tentacles", "Sandy Cheeks"],
-        answer: 0
+        q: "In 'Toy Story,' what is the name of the cowboy doll voiced by Tom Hanks?",
+        options: ["Buzz Lightyear", "Andy", "Woody", "Jessie"],
+        answer: 2
       },
       {
         category: "Music",
@@ -494,22 +598,10 @@
         answer: 2
       },
       {
-        category: "Video Games & Tech",
-        q: "What is the name of Nintendo's famous red-capped plumber?",
-        options: ["Mario", "Luigi", "Wario", "Toad"],
-        answer: 0
-      },
-      {
         category: "Food & Drinks",
         q: "What is the main ingredient in traditional guacamole?",
         options: ["Zucchini", "Green peas", "Avocado", "Cucumber"],
         answer: 2
-      },
-      {
-        category: "Sports & Games",
-        q: "In basketball, how many points is a shot made from beyond the three-point arc worth?",
-        options: ["3 points", "2 points", "4 points", "1 point"],
-        answer: 0
       },
       {
         category: "Literature & Mythology",
@@ -518,24 +610,42 @@
         answer: 2
       },
 
-      // --- Round-Robin Batch 3 (25–36) ---
+      // --- Interleaved Batch 3 (27–39) ---
       {
-        category: "Geography",
-        q: "What is the capital city of Japan?",
-        options: ["Kyoto", "Osaka", "Tokyo", "Sapporo"],
-        answer: 2
+        category: "Formula 1",
+        q: "In 2026 Formula 1 technical regulations, what two modes replaced the old Drag Reduction System (DRS) under Active Aero?",
+        options: ["Turbo Mode and Eco Mode", "Straight Mode and Corner Mode", "Glide Mode and Grip Mode", "Sprint Mode and Cruise Mode"],
+        answer: 1
       },
       {
-        category: "Pop Culture",
-        q: "Which social media platform is famous for short vertical dance, comedy, and trend videos?",
-        options: ["LinkedIn", "Pinterest", "TikTok", "Flickr"],
-        answer: 2
+        category: "Basketball",
+        q: "Which franchise won a record-breaking 18th NBA Championship in 2024 by defeating the Dallas Mavericks in five games?",
+        options: ["Los Angeles Lakers", "Boston Celtics", "Golden State Warriors", "Miami Heat"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which quantum algorithm threatens RSA and Elliptic Curve Cryptography by solving integer factorization and discrete logarithms efficiently?",
+        options: ["Grover's algorithm", "Shor's algorithm", "Dijkstra's algorithm", "Viterbi algorithm"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which two U.S. states are tied for bordering the most other states, with eight neighbors each?",
+        options: ["Texas and Colorado", "Tennessee and Missouri", "Ohio and Pennsylvania", "Kentucky and Virginia"],
+        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "What does replying 'bet' usually mean in a friendly text message?",
         options: ["I disagree", "I'm confused", "Agreed / sounds good", "Call me later"],
         answer: 2
+      },
+      {
+        category: "Pop Culture",
+        q: "Which iconic fashion doll starred in a record-breaking pink-themed movie in 2023?",
+        options: ["Polly Pocket", "Barbie", "Bratz", "American Girl"],
+        answer: 1
       },
       {
         category: "History",
@@ -557,9 +667,9 @@
       },
       {
         category: "Movies & TV",
-        q: "In 'Toy Story,' what is the name of the cowboy doll voiced by Tom Hanks?",
-        options: ["Buzz Lightyear", "Andy", "Woody", "Jessie"],
-        answer: 2
+        q: "What is the name of the magical wizarding school Harry Potter attends?",
+        options: ["Beauxbatons", "Durmstrang", "Ilvermorny", "Hogwarts"],
+        answer: 3
       },
       {
         category: "Music",
@@ -568,48 +678,54 @@
         answer: 1
       },
       {
-        category: "Video Games & Tech",
-        q: "In the classic arcade game 'Pac-Man,' what color is Pac-Man?",
-        options: ["Red", "Blue", "Yellow", "Green"],
-        answer: 2
-      },
-      {
         category: "Food & Drinks",
         q: "Which Japanese dish consists of vinegared rice paired with fish, vegetables, or seaweed?",
         options: ["Ramen", "Sushi", "Tempura", "Udon"],
         answer: 1
       },
       {
-        category: "Sports & Games",
-        q: "How often are the Summer Olympic Games normally held?",
-        options: ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"],
-        answer: 2
-      },
-      {
         category: "Literature & Mythology",
-        q: "In the fairy tale 'Cinderella,' what kind of footwear does Cinderella leave behind at the ball?",
-        options: ["A golden boot", "A glass slipper", "A silver sandal", "A velvet shoe"],
-        answer: 1
+        q: "Who wrote the beloved children's book 'Charlie and the Chocolate Factory'?",
+        options: ["E.B. White", "Beverly Cleary", "C.S. Lewis", "Roald Dahl"],
+        answer: 3
       },
 
-      // --- Round-Robin Batch 4 (37–48) ---
+      // --- Interleaved Batch 4 (40–52) ---
       {
-        category: "Geography",
-        q: "Which river is the longest in Africa and flows northward into the Mediterranean Sea?",
-        options: ["Nile River", "Congo River", "Zambezi River", "Niger River"],
+        category: "Formula 1",
+        q: "Which two drivers formed the inaugural 2026 race lineup for the new Cadillac F1 Team?",
+        options: ["Valtteri Bottas and Sergio Pérez", "Daniel Ricciardo and Yuki Tsunoda", "Kevin Magnussen and Mick Schumacher", "Carlos Sainz and Alex Albon"],
         answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "Which pop superstar launched the record-breaking 'Eras Tour' in 2023?",
-        options: ["Katy Perry", "Ariana Grande", "Dua Lipa", "Taylor Swift"],
-        answer: 3
+        category: "Basketball",
+        q: "Who was named the 2024 NBA Finals MVP after helping lead the Boston Celtics to the title?",
+        options: ["Jayson Tatum", "Jaylen Brown", "Jrue Holiday", "Derrick White"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Unlike zk-SNARKs, what major advantage do zk-STARK zero-knowledge proofs offer?",
+        options: ["They require no trusted setup phase and are post-quantum secure", "They produce 1-byte proofs", "They only work on Caesar ciphers", "They eliminate all hash functions"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. national park in Alaska is the largest in the United States, covering more land than Switzerland?",
+        options: ["Denali National Park", "Wrangell–St. Elias National Park", "Glacier Bay National Park", "Katmai National Park"],
+        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "In Gen Z and Alpha slang, what does 'delulu' playfully describe?",
         options: ["Being overly sleepy", "Being super organized", "Being hungry", "Being playfully unrealistic or overly optimistic"],
         answer: 3
+      },
+      {
+        category: "Pop Culture",
+        q: "Which social media platform is famous for short vertical dance, comedy, and trend videos?",
+        options: ["LinkedIn", "Pinterest", "TikTok", "Flickr"],
+        answer: 2
       },
       {
         category: "History",
@@ -631,20 +747,14 @@
       },
       {
         category: "Movies & TV",
-        q: "What is the name of the magical wizarding school Harry Potter attends?",
-        options: ["Beauxbatons", "Durmstrang", "Ilvermorny", "Hogwarts"],
-        answer: 3
+        q: "In 'The Lion King,' what is the name of Simba's wise baboon friend?",
+        options: ["Zazu", "Rafiki", "Timon", "Scar"],
+        answer: 1
       },
       {
         category: "Music",
         q: "Which British rock band recorded the iconic 1969 album 'Abbey Road'?",
         options: ["The Rolling Stones", "The Who", "Pink Floyd", "The Beatles"],
-        answer: 3
-      },
-      {
-        category: "Video Games & Tech",
-        q: "What does 'Wi-Fi' allow phones, tablets, and laptops to do?",
-        options: ["Charge faster without a plug", "Print documents in 3D", "Boost screen brightness", "Connect to a network wirelessly"],
         answer: 3
       },
       {
@@ -654,36 +764,48 @@
         answer: 3
       },
       {
-        category: "Sports & Games",
-        q: "In the board game Chess, which piece can move only diagonally?",
-        options: ["Rook", "Knight", "Pawn", "Bishop"],
-        answer: 3
-      },
-      {
         category: "Literature & Mythology",
-        q: "Who wrote the beloved children's book 'Charlie and the Chocolate Factory'?",
-        options: ["E.B. White", "Beverly Cleary", "C.S. Lewis", "Roald Dahl"],
-        answer: 3
+        q: "In Norse mythology, what is the name of Thor's magical hammer?",
+        options: ["Mjölnir", "Excalibur", "Gungnir", "Aegis"],
+        answer: 0
       },
 
-      // --- Round-Robin Batch 5 (49–60) ---
+      // --- Interleaved Batch 5 (53–65) ---
       {
-        category: "Geography",
-        q: "Which U.S. state is famously known as the 'Sunshine State'?",
-        options: ["California", "Arizona", "Texas", "Florida"],
-        answer: 3
+        category: "Formula 1",
+        q: "Which two drivers raced for the factory Audi F1 Team during its debut 2026 season?",
+        options: ["Nico Hülkenberg and Gabriel Bortoleto", "Esteban Ocon and Oliver Bearman", "Pierre Gasly and Franco Colapinto", "Lance Stroll and Fernando Alonso"],
+        answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "What is the nickname of the golden statuette awarded at the Academy Awards?",
-        options: ["Oscar", "Emmy", "Tony", "Clio"],
+        category: "Basketball",
+        q: "Which team won the 2023 NBA Championship—the first title in franchise history—with Nikola Jokić named Finals MVP?",
+        options: ["Milwaukee Bucks", "Denver Nuggets", "Phoenix Suns", "Golden State Warriors"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "In the Signal Protocol, the Double Ratchet algorithm combines a Diffie–Hellman ratchet with a symmetric KDF ratchet to guarantee both Forward Secrecy and what other property?",
+        options: ["Post-compromise (future) security", "Zero latency routing", "Lossless video compression", "Public key escrow"],
         answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Only two countries in the world are 'doubly landlocked' (surrounded entirely by landlocked countries). One is Liechtenstein; what is the other?",
+        options: ["Mongolia", "Uzbekistan", "Bolivia", "Paraguay"],
+        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "When someone earns 'aura points,' what are they gaining?",
         options: ["Video game health", "Coolness or impressive presence", "Extra homework", "Frequent flyer miles"],
         answer: 1
+      },
+      {
+        category: "Pop Culture",
+        q: "What is the nickname of the golden statuette awarded at the Academy Awards?",
+        options: ["Oscar", "Emmy", "Tony", "Clio"],
+        answer: 0
       },
       {
         category: "History",
@@ -705,9 +827,9 @@
       },
       {
         category: "Movies & TV",
-        q: "In 'The Lion King,' what is the name of Simba's wise baboon friend?",
-        options: ["Zazu", "Rafiki", "Timon", "Scar"],
-        answer: 1
+        q: "In Pixar's 'Finding Nemo,' what species of fish are Nemo and his dad Marlin?",
+        options: ["Goldfish", "Angelfish", "Clownfish", "Pufferfish"],
+        answer: 2
       },
       {
         category: "Music",
@@ -716,41 +838,41 @@
         answer: 0
       },
       {
-        category: "Video Games & Tech",
-        q: "Which video game series features a hero named Link rescuing Princess Zelda in Hyrule?",
-        options: ["Metroid", "The Legend of Zelda", "Fire Emblem", "Kirby"],
-        answer: 1
-      },
-      {
         category: "Food & Drinks",
         q: "Which vegetable is traditionally sliced and fried to make classic French fries?",
         options: ["Potato", "Turnip", "Parsnip", "Cassava"],
         answer: 0
       },
       {
-        category: "Sports & Games",
-        q: "How many bases are on a standard baseball diamond, including home plate?",
-        options: ["Three", "Four", "Five", "Two"],
-        answer: 1
-      },
-      {
         category: "Literature & Mythology",
-        q: "In Norse mythology, what is the name of Thor's magical hammer?",
-        options: ["Mjölnir", "Excalibur", "Gungnir", "Aegis"],
-        answer: 0
+        q: "In 'The Chronicles of Narnia,' what piece of furniture leads the children into the magical land of Narnia?",
+        options: ["A grandfather clock", "A bookshelf", "A wardrobe", "A mirror"],
+        answer: 2
       },
 
-      // --- Round-Robin Batch 6 (61–72) ---
+      // --- Interleaved Batch 6 (66–78) ---
       {
-        category: "Geography",
-        q: "Mount Everest lies on the border between Nepal and which region of China?",
-        options: ["Xinjiang", "Tibet", "Inner Mongolia", "Yunnan"],
+        category: "Formula 1",
+        q: "Which car number did Max Verstappen switch to for the 2026 Formula 1 season at Red Bull Racing?",
+        options: ["#33", "#1", "#3", "#69"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "In February 2025, which superstar guard was traded from the Dallas Mavericks to the Los Angeles Lakers in a blockbuster deal for Anthony Davis?",
+        options: ["Kyrie Irving", "Luka Dončić", "Devin Booker", "Trae Young"],
         answer: 1
       },
       {
-        category: "Pop Culture",
-        q: "Which iconic fashion doll starred in a record-breaking pink-themed movie in 2023?",
-        options: ["Polly Pocket", "Barbie", "Bratz", "American Girl"],
+        category: "Cryptography",
+        q: "What catastrophic mistake in AES-GCM authenticated encryption allows an attacker to XOR plaintexts and potentially forge authentication tags?",
+        options: ["Using a 256-bit key", "Reusing a nonce (IV) with the same key", "Encrypting empty strings", "Padding with zeros"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state borders only one other U.S. state (New Hampshire) and is also the closest U.S. state to Africa?",
+        options: ["Florida", "Maine", "Rhode Island", "Alaska"],
         answer: 1
       },
       {
@@ -758,6 +880,12 @@
         q: "If a student says 'I'm cooked' before a surprise quiz, what do they mean?",
         options: ["They are in trouble or doomed", "They just ate lunch", "They feel warm", "They studied all night"],
         answer: 0
+      },
+      {
+        category: "Pop Culture",
+        q: "Which Swedish retailer is famous worldwide for flat-pack furniture and Swedish meatballs?",
+        options: ["Lego", "H&M", "Spotify", "IKEA"],
+        answer: 3
       },
       {
         category: "History",
@@ -790,48 +918,54 @@
         answer: 2
       },
       {
-        category: "Video Games & Tech",
-        q: "What does 'CPU' stand for in a computer?",
-        options: ["Central Processing Unit", "Computer Power Utility", "Control Panel User", "Core Program Upload"],
-        answer: 0
-      },
-      {
         category: "Food & Drinks",
         q: "What golden-yellow spice comes from a root related to ginger and gives curry its bright color?",
         options: ["Cinnamon", "Cardamom", "Turmeric", "Nutmeg"],
         answer: 2
       },
       {
-        category: "Sports & Games",
-        q: "In bowling, what is it called when you knock down all ten pins on your very first roll?",
-        options: ["A strike", "A spare", "A split", "A turkey"],
+        category: "Literature & Mythology",
+        q: "Which Greek hero was invulnerable everywhere except for a single weak spot on his heel?",
+        options: ["Hercules", "Achilles", "Odysseus", "Perseus"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 7 (79–91) ---
+      {
+        category: "Formula 1",
+        q: "Who raced alongside Max Verstappen at Red Bull Racing during the 2026 Formula 1 season?",
+        options: ["Liam Lawson", "Isack Hadjar", "Yuki Tsunoda", "Arvid Lindblad"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which player was selected #1 overall by the Dallas Mavericks in the 2025 NBA Draft after starring at Duke?",
+        options: ["Dylan Harper", "Ace Bailey", "Cooper Flagg", "VJ Edgecombe"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "Why is SHA-3 (Keccak) immune to the length-extension attacks that affect SHA-256?",
+        options: ["SHA-3 uses a sponge construction instead of Merkle–Damgård", "SHA-3 uses 1024-bit RSA keys", "SHA-3 sorts bytes alphabetically", "SHA-3 never hashes messages longer than 64 bytes"],
         answer: 0
       },
       {
-        category: "Literature & Mythology",
-        q: "In 'The Chronicles of Narnia,' what piece of furniture leads the children into the magical land of Narnia?",
-        options: ["A grandfather clock", "A bookshelf", "A wardrobe", "A mirror"],
-        answer: 2
-      },
-
-      // --- Round-Robin Batch 7 (73–84) ---
-      {
         category: "Geography",
-        q: "What is the smallest independent country in the world by land area?",
-        options: ["Monaco", "San Marino", "Vatican City", "Liechtenstein"],
+        q: "What is the capital city of South Dakota?",
+        options: ["Sioux Falls", "Rapid City", "Pierre", "Bismarck"],
         answer: 2
-      },
-      {
-        category: "Pop Culture",
-        q: "Which viral charity challenge involved pouring a bucket of cold water over one's head?",
-        options: ["Mannequin Challenge", "Ice Bucket Challenge", "Bottle Flip Challenge", "Planking Challenge"],
-        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "What does it mean when friends tell you that you 'slayed' your performance?",
         options: ["You forgot your lines", "You arrived late", "You did an amazing job", "You looked confused"],
         answer: 2
+      },
+      {
+        category: "Pop Culture",
+        q: "What do the letters 'DIY' stand for in popular crafting, home decor, and maker videos?",
+        options: ["Do It Yourself", "Design It Yearly", "Draw It Yesterday", "Decorate Inside Youthfully"],
+        answer: 0
       },
       {
         category: "History",
@@ -853,21 +987,15 @@
       },
       {
         category: "Movies & TV",
-        q: "In Pixar's 'Finding Nemo,' what species of fish are Nemo and his dad Marlin?",
-        options: ["Goldfish", "Angelfish", "Clownfish", "Pufferfish"],
-        answer: 2
+        q: "What is the name of the friendly green ogre who lives in a swamp in DreamWorks' hit animated series?",
+        options: ["Donkey", "Lord Farquaad", "Puss", "Shrek"],
+        answer: 3
       },
       {
         category: "Music",
-        q: "In musical notation, what does the Italian tempo marking 'Allegro' tell musicians to play?",
-        options: ["Very slowly", "Fast and lively", "As softly as possible", "Gradually fading out"],
-        answer: 1
-      },
-      {
-        category: "Video Games & Tech",
-        q: "Which yellow electric-type Pokémon is Ash Ketchum's most famous partner?",
-        options: ["Charmander", "Squirtle", "Pikachu", "Bulbasaur"],
-        answer: 2
+        q: "Which singer-songwriter released hit albums including '1989,' 'Folklore,' and 'Midnights'?",
+        options: ["Billie Eilish", "Selena Gomez", "Olivia Rodrigo", "Taylor Swift"],
+        answer: 3
       },
       {
         category: "Food & Drinks",
@@ -876,36 +1004,48 @@
         answer: 1
       },
       {
-        category: "Sports & Games",
-        q: "Which racket sport uses a feathered or synthetic shuttlecock hit over a net?",
-        options: ["Squash", "Racquetball", "Badminton", "Pickleball"],
+        category: "Literature & Mythology",
+        q: "Who is the author of the 'Percy Jackson & the Olympians' book series?",
+        options: ["Suzanne Collins", "J.R.R. Tolkien", "Jeff Kinney", "Rick Riordan"],
+        answer: 3
+      },
+
+      // --- Interleaved Batch 8 (92–104) ---
+      {
+        category: "Formula 1",
+        q: "Which Ferrari chassis did Lewis Hamilton (#44) and Charles Leclerc (#16) drive in the 2026 F1 season?",
+        options: ["SF-24", "SF-25", "SF-26", "F1-75"],
         answer: 2
       },
       {
-        category: "Literature & Mythology",
-        q: "Which Greek hero was invulnerable everywhere except for a single weak spot on his heel?",
-        options: ["Hercules", "Achilles", "Odysseus", "Perseus"],
+        category: "Basketball",
+        q: "Who won the 2024–25 NBA Rookie of the Year award playing for the San Antonio Spurs?",
+        options: ["Zaccharie Risacher", "Alex Sarr", "Stephon Castle", "Zach Edey"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "Who constructed the first plausible Fully Homomorphic Encryption (FHE) scheme in 2009 using ideal lattices?",
+        options: ["Whitfield Diffie", "Craig Gentry", "Ron Rivest", "Bruce Schneier"],
         answer: 1
       },
-
-      // --- Round-Robin Batch 8 (85–96) ---
       {
         category: "Geography",
-        q: "Which continent contains the largest number of recognized countries?",
-        options: ["Africa", "Europe", "Asia", "South America"],
-        answer: 0
-      },
-      {
-        category: "Pop Culture",
-        q: "What do the letters 'DIY' stand for in popular crafting, home decor, and maker videos?",
-        options: ["Do It Yourself", "Design It Yearly", "Draw It Yesterday", "Decorate Inside Youthfully"],
-        answer: 0
+        q: "Which U.S. state is uniquely divided into two peninsulas connected by the 5-mile-long Mackinac Bridge and borders four of the five Great Lakes?",
+        options: ["Wisconsin", "Minnesota", "Michigan", "Ohio"],
+        answer: 2
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "Popularized by the game 'Among Us,' what does calling something 'sus' mean?",
         options: ["Super helpful", "Sustainable", "Suspended", "Suspicious or shady"],
         answer: 3
+      },
+      {
+        category: "Pop Culture",
+        q: "What is the name of the golden gramophone trophy awarded for achievements in music?",
+        options: ["Emmy Award", "Grammy Award", "Brit Award", "Golden Globe"],
+        answer: 1
       },
       {
         category: "History",
@@ -927,21 +1067,15 @@
       },
       {
         category: "Movies & TV",
-        q: "What is the name of the friendly green ogre who lives in a swamp in DreamWorks' hit animated series?",
-        options: ["Donkey", "Lord Farquaad", "Puss", "Shrek"],
-        answer: 3
+        q: "Which Pixar movie features emotions like Joy, Sadness, Anger, Fear, and Disgust inside a young girl's mind?",
+        options: ["Inside Out", "Soul", "Up", "Brave"],
+        answer: 0
       },
       {
         category: "Music",
-        q: "Which singer-songwriter released hit albums including '1989,' 'Folklore,' and 'Midnights'?",
-        options: ["Billie Eilish", "Selena Gomez", "Olivia Rodrigo", "Taylor Swift"],
-        answer: 3
-      },
-      {
-        category: "Video Games & Tech",
-        q: "In the puzzle game 'Tetris,' how many squares make up each falling Tetromino piece?",
-        options: ["Three", "Five", "Six", "Four"],
-        answer: 3
+        q: "Which Jamaican musician helped popularize reggae worldwide with songs like 'Three Little Birds'?",
+        options: ["Jimmy Cliff", "Peter Tosh", "Bob Marley", "Desmond Dekker"],
+        answer: 2
       },
       {
         category: "Food & Drinks",
@@ -950,35 +1084,47 @@
         answer: 3
       },
       {
-        category: "Sports & Games",
-        q: "In the classic board game Monopoly, how much money do players collect every time they pass 'GO'?",
-        options: ["$50", "$100", "$500", "$200"],
-        answer: 3
-      },
-      {
         category: "Literature & Mythology",
-        q: "Who is the author of the 'Percy Jackson & the Olympians' book series?",
-        options: ["Suzanne Collins", "J.R.R. Tolkien", "Jeff Kinney", "Rick Riordan"],
-        answer: 3
+        q: "In Aesop's classic fable 'The Tortoise and the Hare,' who wins the race?",
+        options: ["The Tortoise", "The Hare", "The Fox", "It ends in a tie"],
+        answer: 0
       },
 
-      // --- Round-Robin Batch 9 (97–108) ---
+      // --- Interleaved Batch 9 (105–117) ---
       {
-        category: "Geography",
-        q: "In which European capital city would you find the ancient Colosseum?",
-        options: ["Athens", "Rome", "Madrid", "Lisbon"],
+        category: "Formula 1",
+        q: "How much extra electrical energy does 2026 F1 'Overtake Mode' grant a driver when within one second of the car ahead at the detection point?",
+        options: ["+0.1 MJ", "+0.5 MJ", "+2.0 MJ", "+5.0 MJ"],
         answer: 1
       },
       {
-        category: "Pop Culture",
-        q: "Which Swedish retailer is famous worldwide for flat-pack furniture and Swedish meatballs?",
-        options: ["Lego", "H&M", "Spotify", "IKEA"],
-        answer: 3
+        category: "Basketball",
+        q: "Which San Antonio Spurs phenom won the 2023–24 NBA Rookie of the Year award unanimously?",
+        options: ["Chet Holmgren", "Brandon Miller", "Victor Wembanyama", "Scoot Henderson"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "What electronic digital computer designed by Tommy Flowers at Bletchley Park was built to cryptanalyze the German Lorenz SZ40/42 cipher?",
+        options: ["ENIAC", "Colossus", "UNIVAC", "Manchester Baby"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "What is the only U.S. state capital that cannot be reached by road from the rest of the continent and is accessible only by boat or airplane?",
+        options: ["Honolulu", "Juneau", "Anchorage", "Pierre"],
+        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "In sports and internet slang, what does 'GOAT' stand for?",
         options: ["Game On All Time", "Greatest Of All Time", "Good Old Athletic Talent", "Goal Oriented And Tough"],
+        answer: 1
+      },
+      {
+        category: "Pop Culture",
+        q: "Which global coffeehouse chain is recognized by its green twin-tailed siren logo?",
+        options: ["Dunkin'", "Starbucks", "Peet's Coffee", "Tim Hortons"],
         answer: 1
       },
       {
@@ -1012,47 +1158,53 @@
         answer: 0
       },
       {
-        category: "Video Games & Tech",
-        q: "What does 'URL' stand for when typing a website address into a browser?",
-        options: ["Universal Radio Link", "Uniform Resource Locator", "User Routing Line", "Unified Registry List"],
-        answer: 1
-      },
-      {
         category: "Food & Drinks",
         q: "Which roasted seed is ground and brewed with hot water to make coffee?",
         options: ["Coffee bean", "Cocoa nib", "Barley grain", "Chicory seed"],
         answer: 0
       },
       {
-        category: "Sports & Games",
-        q: "How many holes are played in a standard full round of golf?",
-        options: ["9", "18", "12", "21"],
+        category: "Literature & Mythology",
+        q: "What kind of mythical creature is Pegasus in Greek mythology?",
+        options: ["A three-headed dog", "A fire-breathing lion", "A winged horse", "A sea serpent"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 10 (118–130) ---
+      {
+        category: "Formula 1",
+        q: "Which reigning World Champion ran car #1 for McLaren during the 2026 Formula 1 season?",
+        options: ["Oscar Piastri", "Lando Norris", "Max Verstappen", "George Russell"],
         answer: 1
       },
       {
-        category: "Literature & Mythology",
-        q: "In Aesop's classic fable 'The Tortoise and the Hare,' who wins the race?",
-        options: ["The Tortoise", "The Hare", "The Fox", "It ends in a tie"],
+        category: "Basketball",
+        q: "Who won the 2023–24 NBA Most Valuable Player award, marking the third MVP trophy of his career?",
+        options: ["Shai Gilgeous-Alexander", "Luka Dončić", "Nikola Jokić", "Giannis Antetokounmpo"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "In Claude Shannon's 1949 proof, which cipher achieves information-theoretic 'perfect secrecy' when used with a truly random, never-reused key of equal length?",
+        options: ["One-Time Pad", "AES-128", "Triple DES", "Playfair cipher"],
         answer: 0
       },
-
-      // --- Round-Robin Batch 10 (109–120) ---
       {
         category: "Geography",
-        q: "What is the capital city of Canada?",
-        options: ["Toronto", "Vancouver", "Montreal", "Ottawa"],
-        answer: 3
-      },
-      {
-        category: "Pop Culture",
-        q: "What is the name of the golden gramophone trophy awarded for achievements in music?",
-        options: ["Emmy Award", "Grammy Award", "Brit Award", "Golden Globe"],
+        q: "Which country is completely surrounded by South Africa, making it an enclaved nation?",
+        options: ["Eswatini", "Lesotho", "Botswana", "Namibia"],
         answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "Calling someone an 'NPC' jokes that they are acting like what?",
-        options: ["A background video game character with scripted lines", "A famous movie director", "A Olympic athlete", "A master chef"],
+        options: ["A background video game character with scripted lines", "A famous movie director", "An Olympic athlete", "A master chef"],
+        answer: 0
+      },
+      {
+        category: "Pop Culture",
+        q: "In everyday internet culture, what does the acronym 'FOMO' stand for?",
+        options: ["Fear Of Missing Out", "Friends Online Moving On", "Full Of Magical Optimism", "Focus On Major Objectives"],
         answer: 0
       },
       {
@@ -1075,52 +1227,52 @@
       },
       {
         category: "Movies & TV",
-        q: "Which Pixar movie features emotions like Joy, Sadness, Anger, Fear, and Disgust inside a young girl's mind?",
-        options: ["Inside Out", "Soul", "Up", "Brave"],
-        answer: 0
+        q: "What is the name of the fictional Indiana town where the series 'Stranger Things' takes place?",
+        options: ["Derry", "Riverdale", "Hawkins", "Sunnydale"],
+        answer: 2
       },
       {
         category: "Music",
-        q: "Which Jamaican musician helped popularize reggae worldwide with songs like 'Three Little Birds'?",
-        options: ["Jimmy Cliff", "Peter Tosh", "Bob Marley", "Desmond Dekker"],
-        answer: 2
-      },
-      {
-        category: "Video Games & Tech",
-        q: "Which speedy blue hedgehog is Sega's iconic video game mascot?",
-        options: ["Sonic the Hedgehog", "Crash Bandicoot", "Spyro", "Rayman"],
-        answer: 0
+        q: "How many horizontal lines make up a standard musical staff?",
+        options: ["Four", "Five", "Six", "Seven"],
+        answer: 1
       },
       {
         category: "Food & Drinks",
-        q: "In which European country did crescent-shaped kipferl pastries originate before evolving into the French croissant?",
-        options: ["Belgium", "Switzerland", "Austria", "Denmark"],
-        answer: 2
-      },
-      {
-        category: "Sports & Games",
-        q: "In tennis scoring, what word is used to represent a score of zero?",
-        options: ["Love", "Nil", "Zero", "Blank"],
-        answer: 0
+        q: "What protein-rich food is made by coagulating soy milk and pressing the curds into blocks?",
+        options: ["Tempeh", "Tofu", "Seitan", "Paneer"],
+        answer: 1
       },
       {
         category: "Literature & Mythology",
-        q: "What kind of mythical creature is Pegasus in Greek mythology?",
-        options: ["A three-headed dog", "A fire-breathing lion", "A winged horse", "A sea serpent"],
-        answer: 2
+        q: "Who wrote the whimsical classic 'Alice's Adventures in Wonderland'?",
+        options: ["J.M. Barrie", "Lewis Carroll", "Beatrix Potter", "Kenneth Grahame"],
+        answer: 1
       },
 
-      // --- Round-Robin Batch 11 (121–132) ---
+      // --- Interleaved Batch 11 (131–143) ---
       {
-        category: "Geography",
-        q: "Which desert in Northern Africa is the largest hot desert in the world?",
-        options: ["Sahara Desert", "Gobi Desert", "Mojave Desert", "Atacama Desert"],
+        category: "Formula 1",
+        q: "Which Mercedes driver won both the 2026 season-opening Australian Grand Prix and the Azerbaijan Grand Prix in Baku?",
+        options: ["Kimi Antonelli", "George Russell", "Valtteri Bottas", "Frederik Vesti"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Who won the 2022–23 NBA Regular-Season MVP award while playing center for the Philadelphia 76ers?",
+        options: ["Nikola Jokić", "Giannis Antetokounmpo", "Joel Embiid", "Jayson Tatum"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "Which high-speed elliptic curve designed by Daniel J. Bernstein is widely used for Diffie–Hellman key exchange (X25519) and EdDSA signatures (Ed25519)?",
+        options: ["Curve25519", "secp112r1", "P-192", "BrainpoolP160"],
         answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "Which global coffeehouse chain is recognized by its green twin-tailed siren logo?",
-        options: ["Dunkin'", "Starbucks", "Peet's Coffee", "Tim Hortons"],
+        category: "Geography",
+        q: "What is the smallest U.S. state capital by population?",
+        options: ["Pierre, South Dakota", "Montpelier, Vermont", "Augusta, Maine", "Dover, Delaware"],
         answer: 1
       },
       {
@@ -1128,6 +1280,12 @@
         q: "When friends jokingly tell someone to 'touch grass,' what are they suggesting?",
         options: ["Start mowing the lawn", "Buy a houseplant", "Go outside and take a break from screens", "Play soccer"],
         answer: 2
+      },
+      {
+        category: "Pop Culture",
+        q: "Which collectible plush toy craze swept the 1990s featuring bean-filled animals with heart-shaped hang tags?",
+        options: ["Tamagotchi", "Furby", "Cabbage Patch Kids", "Beanie Babies"],
+        answer: 3
       },
       {
         category: "History",
@@ -1149,59 +1307,65 @@
       },
       {
         category: "Movies & TV",
-        q: "What is the name of the fictional Indiana town where the series 'Stranger Things' takes place?",
-        options: ["Derry", "Riverdale", "Hawkins", "Sunnydale"],
-        answer: 2
+        q: "In 'The Wizard of Oz,' what color is the brick road Dorothy follows to reach the Emerald City?",
+        options: ["Red", "Silver", "Blue", "Yellow"],
+        answer: 3
       },
       {
         category: "Music",
-        q: "How many horizontal lines make up a standard musical staff?",
-        options: ["Four", "Five", "Six", "Seven"],
-        answer: 1
-      },
-      {
-        category: "Video Games & Tech",
-        q: "What keyboard shortcut is commonly used to 'Copy' selected text on Windows PCs?",
-        options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
-        answer: 2
+        q: "Which instrument is played with a bow and is the smallest, highest-pitched member of the orchestral string family?",
+        options: ["Cello", "Double bass", "Viola", "Violin"],
+        answer: 3
       },
       {
         category: "Food & Drinks",
-        q: "What protein-rich food is made by coagulating soy milk and pressing the curds into blocks?",
-        options: ["Tempeh", "Tofu", "Seitan", "Paneer"],
-        answer: 1
-      },
-      {
-        category: "Sports & Games",
-        q: "Which country won the 2022 FIFA Men's World Cup in Qatar?",
-        options: ["France", "Brazil", "Argentina", "Croatia"],
-        answer: 2
+        q: "Which edible seed is traditionally toasted and blended with basil, garlic, olive oil, and Parmesan to make pesto?",
+        options: ["Walnuts", "Cashews", "Sunflower seeds", "Pine nuts"],
+        answer: 3
       },
       {
         category: "Literature & Mythology",
-        q: "Who wrote the whimsical classic 'Alice's Adventures in Wonderland'?",
-        options: ["J.M. Barrie", "Lewis Carroll", "Beatrix Potter", "Kenneth Grahame"],
-        answer: 1
+        q: "In J.R.R. Tolkien's 'The Hobbit,' what is the name of the hobbit who goes on an unexpected adventure?",
+        options: ["Frodo Baggins", "Samwise Gamgee", "Peregrin Took", "Bilbo Baggins"],
+        answer: 3
       },
 
-      // --- Round-Robin Batch 12 (133–144) ---
+      // --- Interleaved Batch 12 (144–156) ---
       {
-        category: "Geography",
-        q: "Which U.S. state is composed entirely of an archipelago of islands in the central Pacific Ocean?",
-        options: ["Alaska", "Rhode Island", "Hawaii", "Maine"],
+        category: "Formula 1",
+        q: "Where was the 2026 Bahrain Grand Prix relocated when the race could not be held in Sakhir?",
+        options: ["Portimão, Portugal", "Sepang, Malaysia", "Mugello, Italy", "Istanbul Park, Turkey"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Minnesota Timberwolves center tied the NBA record by winning his fourth Defensive Player of the Year award in 2024?",
+        options: ["Anthony Davis", "Bam Adebayo", "Rudy Gobert", "Victor Wembanyama"],
         answer: 2
       },
       {
-        category: "Pop Culture",
-        q: "In everyday internet culture, what does the acronym 'FOMO' stand for?",
-        options: ["Fear Of Missing Out", "Friends Online Moving On", "Full Of Magical Optimism", "Focus On Major Objectives"],
+        category: "Cryptography",
+        q: "In Shamir's Secret Sharing with a threshold of (k, n), how much information about the secret do k − 1 shares reveal?",
+        options: ["Zero information (information-theoretically secure)", "All but the last byte", "Half of the bits", "The first digit of the key"],
         answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. national park in Kentucky protects the world's longest known cave system, with more than 420 miles of surveyed passageways?",
+        options: ["Carlsbad Caverns", "Wind Cave", "Mammoth Cave", "Great Basin"],
+        answer: 2
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "What does having 'main character energy' mean?",
         options: ["Being shy in a crowd", "Forgetting your lines", "Reading lots of novels", "Acting confident like the star of your own movie"],
         answer: 3
+      },
+      {
+        category: "Pop Culture",
+        q: "Which world-famous wax museum chain displays life-size wax figures of celebrities and historical icons?",
+        options: ["Ripley's Believe It or Not!", "Madame Tussauds", "Smithsonian", "Guggenheim"],
+        answer: 1
       },
       {
         category: "History",
@@ -1223,59 +1387,65 @@
       },
       {
         category: "Movies & TV",
-        q: "In 'The Wizard of Oz,' what color is the brick road Dorothy follows to reach the Emerald City?",
-        options: ["Red", "Silver", "Blue", "Yellow"],
-        answer: 3
-      },
-      {
-        category: "Music",
-        q: "Which instrument is played with a bow and is the smallest, highest-pitched member of the orchestral string family?",
-        options: ["Cello", "Double bass", "Viola", "Violin"],
-        answer: 3
-      },
-      {
-        category: "Video Games & Tech",
-        q: "Which online gaming platform lets players create and play millions of user-made experiences like 'Adopt Me!'?",
-        options: ["Steam", "Discord", "Twitch", "Roblox"],
-        answer: 3
-      },
-      {
-        category: "Food & Drinks",
-        q: "Which edible seed is traditionally toasted and blended with basil, garlic, olive oil, and Parmesan to make pesto?",
-        options: ["Walnuts", "Cashews", "Sunflower seeds", "Pine nuts"],
-        answer: 3
-      },
-      {
-        category: "Sports & Games",
-        q: "In American football, how many points is a touchdown worth before kicking an extra point?",
-        options: ["3 points", "7 points", "2 points", "6 points"],
-        answer: 3
-      },
-      {
-        category: "Literature & Mythology",
-        q: "In J.R.R. Tolkien's 'The Hobbit,' what is the name of the hobbit who goes on an unexpected adventure?",
-        options: ["Frodo Baggins", "Samwise Gamgee", "Peregrin Took", "Bilbo Baggins"],
-        answer: 3
-      },
-
-      // --- Round-Robin Batch 13 (145–156) ---
-      {
-        category: "Geography",
-        q: "Which world-famous white marble mausoleum in Agra, India, was commissioned by Emperor Shah Jahan?",
-        options: ["Red Fort", "Taj Mahal", "Hawa Mahal", "Amber Palace"],
+        q: "Which Marvel superhero gained his abilities after being bitten by a radioactive spider?",
+        options: ["Iron Man", "Spider-Man", "Captain America", "Doctor Strange"],
         answer: 1
       },
       {
-        category: "Pop Culture",
-        q: "Which collectible plush toy craze swept the 1990s featuring bean-filled animals with heart-shaped hang tags?",
-        options: ["Tamagotchi", "Furby", "Cabbage Patch Kids", "Beanie Babies"],
-        answer: 3
+        category: "Music",
+        q: "In sheet music, what Italian dynamic marking instructs a musician to play softly?",
+        options: ["Piano", "Forte", "Staccato", "Crescendo"],
+        answer: 0
+      },
+      {
+        category: "Food & Drinks",
+        q: "Which tropical fruit has spiky skin, a leafy crown, and sweet golden-yellow flesh?",
+        options: ["Pineapple", "Papaya", "Dragon fruit", "Lychee"],
+        answer: 0
+      },
+      {
+        category: "Literature & Mythology",
+        q: "In Greek mythology, which gorgon had living venomous snakes in place of hair?",
+        options: ["Medusa", "Athena", "Hera", "Persephone"],
+        answer: 0
+      },
+
+      // --- Interleaved Batch 13 (157–169) ---
+      {
+        category: "Formula 1",
+        q: "Which driver won the relocated 2026 Bahrain Grand Prix held at Sepang in Malaysia?",
+        options: ["Max Verstappen", "Kimi Antonelli", "Lando Norris", "Oscar Piastri"],
+        answer: 0
+      },
+      {
+        category: "Basketball",
+        q: "Who won the 2024–25 NBA Defensive Player of the Year award playing forward/center for the Cleveland Cavaliers?",
+        options: ["Dyson Daniels", "Draymond Green", "Evan Mobley", "Jaren Jackson Jr."],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "What mechanical quirk of the Enigma cipher machine caused its middle rotor to advance on two consecutive keypresses?",
+        options: ["Double-stepping", "Plugboard inversion", "Reflector bounce", "Lampboard overflow"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which four U.S. states meet at the Four Corners Monument—the only quadripoint in the United States?",
+        options: ["Arizona, Colorado, New Mexico, Utah", "Nevada, Utah, Idaho, Wyoming", "Texas, Oklahoma, Kansas, Colorado", "Montana, Wyoming, North Dakota, South Dakota"],
+        answer: 0
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "If a friend says your new sneakers or jacket have 'drip,' what are they complimenting?",
         options: ["Your stylish clothes or accessories", "Your umbrella", "Your painting skills", "Your swimming speed"],
         answer: 0
+      },
+      {
+        category: "Pop Culture",
+        q: "Which major streaming platform is famous for its iconic two-note 'ta-dum' intro sound?",
+        options: ["Hulu", "Disney+", "Netflix", "Peacock"],
+        answer: 2
       },
       {
         category: "History",
@@ -1297,58 +1467,64 @@
       },
       {
         category: "Movies & TV",
-        q: "Which Marvel superhero gained his abilities after being bitten by a radioactive spider?",
-        options: ["Iron Man", "Spider-Man", "Captain America", "Doctor Strange"],
-        answer: 1
+        q: "In Pixar's 'Monsters, Inc.,' what ends up generating far more energy for Monstropolis than screams?",
+        options: ["Children's laughter", "Sunshine", "Wind turbines", "Singing"],
+        answer: 0
       },
       {
         category: "Music",
-        q: "In sheet music, what Italian dynamic marking instructs a musician to play softly?",
-        options: ["Piano", "Forte", "Staccato", "Crescendo"],
-        answer: 0
-      },
-      {
-        category: "Video Games & Tech",
-        q: "What does 'HTML' stand for in web page design?",
-        options: ["High Tech Modern Language", "HyperText Markup Language", "Home Tool Management Link", "Hyperlink Text Mode Layout"],
-        answer: 1
+        q: "Which British rock band recorded the stadium-stomping anthem 'We Will Rock You'?",
+        options: ["Led Zeppelin", "AC/DC", "Queen", "Def Leppard"],
+        answer: 2
       },
       {
         category: "Food & Drinks",
-        q: "Which tropical fruit has spiky skin, a leafy crown, and sweet golden-yellow flesh?",
-        options: ["Pineapple", "Papaya", "Dragon fruit", "Lychee"],
-        answer: 0
-      },
-      {
-        category: "Sports & Games",
-        q: "How many total light and dark squares are on a standard chessboard?",
-        options: ["48", "64", "81", "100"],
-        answer: 1
+        q: "Which leavened Indian flatbread is traditionally baked by slapping the dough onto the hot wall of a tandoor oven?",
+        options: ["Focaccia", "Pita", "Naan", "Baguette"],
+        answer: 2
       },
       {
         category: "Literature & Mythology",
-        q: "In Greek mythology, which gorgon had living venomous snakes in place of hair?",
-        options: ["Medusa", "Athena", "Hera", "Persephone"],
-        answer: 0
+        q: "Which green Dr. Seuss character attempts to steal Christmas from the residents of Whoville?",
+        options: ["The Lorax", "Horton", "The Grinch", "The Cat in the Hat"],
+        answer: 2
       },
 
-      // --- Round-Robin Batch 14 (157–168) ---
+      // --- Interleaved Batch 14 (170–182) ---
       {
-        category: "Geography",
-        q: "What imaginary line at 0 degrees latitude divides Earth into the Northern and Southern Hemispheres?",
-        options: ["The Equator", "The Prime Meridian", "The Tropic of Cancer", "The International Date Line"],
+        category: "Formula 1",
+        q: "Which British rookie drove alongside Liam Lawson at Racing Bulls during the 2026 Formula 1 season?",
+        options: ["Oliver Bearman", "Arvid Lindblad", "Luke Browning", "Zane Maloney"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which team won the inaugural 2023 NBA Cup (In-Season Tournament) in Las Vegas, with LeBron James named tournament MVP?",
+        options: ["Indiana Pacers", "Los Angeles Lakers", "Boston Celtics", "New Orleans Pelicans"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which historical cryptanalytic technique uses the distance between repeated ciphertext patterns to deduce the keyword length of a Vigenère cipher?",
+        options: ["Kasiski examination", "Pollard's rho", "Diffie–Hellman exchange", "Baby-step giant-step"],
         answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "Which world-famous wax museum chain displays life-size wax figures of celebrities and historical icons?",
-        options: ["Ripley's Believe It or Not!", "Madame Tussauds", "Smithsonian", "Guggenheim"],
+        category: "Geography",
+        q: "What is the deepest lake in the United States (1,943 feet deep), located inside a collapsed volcanic caldera in Oregon?",
+        options: ["Lake Tahoe", "Crater Lake", "Flathead Lake", "Lake Chelan"],
         answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "When someone says a homemade meal is 'bussin',' what do they think of it?",
         options: ["It tastes delicious", "It is too spicy", "It needs more salt", "It took too long to cook"],
+        answer: 0
+      },
+      {
+        category: "Pop Culture",
+        q: "What does the popular video abbreviation 'GRWM' stand for on social media?",
+        options: ["Get Ready With Me", "Great Recipes With Meat", "Go Run With Music", "Game Reviews Weekly Magazine"],
         answer: 0
       },
       {
@@ -1371,59 +1547,65 @@
       },
       {
         category: "Movies & TV",
-        q: "In Pixar's 'Monsters, Inc.,' what ends up generating far more energy for Monstropolis than screams?",
-        options: ["Children's laughter", "Sunshine", "Wind turbines", "Singing"],
-        answer: 0
+        q: "Which hit Australian animated series follows a lovable Blue Heeler puppy and her little sister Bingo?",
+        options: ["PAW Patrol", "Peppa Pig", "Bluey", "Octonauts"],
+        answer: 2
       },
       {
         category: "Music",
-        q: "Which British rock band recorded the stadium-stomping anthem 'We Will Rock You'?",
-        options: ["Led Zeppelin", "AC/DC", "Queen", "Def Leppard"],
-        answer: 2
-      },
-      {
-        category: "Video Games & Tech",
-        q: "In 'Among Us,' what is the primary objective of the Crewmates aboard the spaceship?",
-        options: ["Complete tasks and identify the Impostors", "Race go-karts around the map", "Build the tallest tower", "Collect gold coins"],
-        answer: 0
+        q: "What is a musical ensemble made up of four performers playing together called?",
+        options: ["A duet", "A quartet", "A trio", "An octet"],
+        answer: 1
       },
       {
         category: "Food & Drinks",
-        q: "Which leavened Indian flatbread is traditionally baked by slapping the dough onto the hot wall of a tandoor oven?",
-        options: ["Focaccia", "Pita", "Naan", "Baguette"],
-        answer: 2
-      },
-      {
-        category: "Sports & Games",
-        q: "Which swimming stroke is the fastest and is almost universally used in freestyle races?",
-        options: ["Front crawl", "Breaststroke", "Backstroke", "Sidestroke"],
-        answer: 0
+        q: "What microscopic fungus is mixed into bread dough to make it rise by producing carbon dioxide?",
+        options: ["Baking soda", "Yeast", "Cornstarch", "Gelatin"],
+        answer: 1
       },
       {
         category: "Literature & Mythology",
-        q: "Which green Dr. Seuss character attempts to steal Christmas from the residents of Whoville?",
-        options: ["The Lorax", "Horton", "The Grinch", "The Cat in the Hat"],
-        answer: 2
+        q: "In E.B. White's classic novel 'Charlotte's Web,' what kind of animal is Wilbur?",
+        options: ["A sheep", "A pig", "A goose", "A horse"],
+        answer: 1
       },
 
-      // --- Round-Robin Batch 15 (169–180) ---
+      // --- Interleaved Batch 15 (183–191: 9 categories reaching 15+ each) ---
       {
-        category: "Geography",
-        q: "Which South American country is home to the ancient Incan citadel of Machu Picchu?",
-        options: ["Chile", "Colombia", "Argentina", "Peru"],
-        answer: 3
+        category: "Formula 1",
+        q: "Which Argentine driver partnered Pierre Gasly at Alpine for the 2026 Formula 1 season?",
+        options: ["Franco Colapinto", "Jack Doohan", "Felipe Drugovich", "Patricio O'Ward"],
+        answer: 0
       },
       {
-        category: "Pop Culture",
-        q: "Which major streaming platform is famous for its iconic two-note 'ta-dum' intro sound?",
-        options: ["Hulu", "Disney+", "Netflix", "Peacock"],
-        answer: 2
+        category: "Basketball",
+        q: "Which team won the 2024 Emirates NBA Cup, with Giannis Antetokounmpo earning tournament MVP honors?",
+        options: ["Oklahoma City Thunder", "Milwaukee Bucks", "New York Knicks", "Dallas Mavericks"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which NIST post-quantum digital signature standard (FIPS 204) is based on module lattices and was formerly named CRYSTALS-Dilithium?",
+        options: ["ML-DSA", "RSA-PSS", "ECDSA", "DSA-1024"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state contains both the highest peak in the contiguous 48 states (Mount Whitney) and the lowest point in North America (Badwater Basin)?",
+        options: ["Colorado", "California", "Nevada", "Utah"],
+        answer: 1
       },
       {
         category: "Gen Z & Alpha Slang",
         q: "What does 'lowkey' mean when a friend says 'I'm lowkey excited for tomorrow'?",
         options: ["Not at all", "Quietly or secretly", "Extremely loudly", "Completely exhausted"],
         answer: 1
+      },
+      {
+        category: "Pop Culture",
+        q: "Which Danish toy company produces colorful interlocking plastic bricks loved worldwide?",
+        options: ["Hasbro", "Mattel", "Playmobil", "LEGO"],
+        answer: 3
       },
       {
         category: "History",
@@ -1443,55 +1625,31 @@
         options: ["Weeping willow", "Coast redwood", "Douglas fir", "White birch"],
         answer: 1
       },
-      {
-        category: "Movies & TV",
-        q: "Which hit Australian animated series follows a lovable Blue Heeler puppy and her little sister Bingo?",
-        options: ["PAW Patrol", "Peppa Pig", "Bluey", "Octonauts"],
-        answer: 2
-      },
-      {
-        category: "Music",
-        q: "What is a musical ensemble made up of four performers playing together called?",
-        options: ["A duet", "A quartet", "A trio", "An octet"],
-        answer: 1
-      },
-      {
-        category: "Video Games & Tech",
-        q: "Which hybrid gaming console by Nintendo features detachable Joy-Con controllers?",
-        options: ["Nintendo 64", "GameCube", "Nintendo Switch", "Wii U"],
-        answer: 2
-      },
-      {
-        category: "Food & Drinks",
-        q: "What microscopic fungus is mixed into bread dough to make it rise by producing carbon dioxide?",
-        options: ["Baking soda", "Yeast", "Cornstarch", "Gelatin"],
-        answer: 1
-      },
-      {
-        category: "Sports & Games",
-        q: "In baseball, how many strikes result in a batter striking out?",
-        options: ["Two", "Four", "Three", "Five"],
-        answer: 2
-      },
-      {
-        category: "Literature & Mythology",
-        q: "In E.B. White's classic novel 'Charlotte's Web,' what kind of animal is Wilbur?",
-        options: ["A sheep", "A pig", "A goose", "A horse"],
-        answer: 1
-      },
 
-      // --- Round-Robin Batch 16 (181–192) ---
+      // --- Interleaved Batch 16 (192–196: Gen Z Slang #16 + F1, Basketball, Crypto, Geo #16) ---
+      {
+        category: "Formula 1",
+        q: "Which power unit component from the 2014–2025 hybrid era was removed in the 2026 Formula 1 engine regulations?",
+        options: ["MGU-K", "MGU-H", "Turbocharger", "Energy Store battery"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "In March 2024, LeBron James became the first player in NBA history to reach what career regular-season scoring milestone?",
+        options: ["35,000 points", "40,000 points", "45,000 points", "38,388 points"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "What vulnerability in CBC mode allows an attacker to decrypt ciphertext byte-by-byte if a server reveals whether PKCS#7 padding is valid?",
+        options: ["Padding oracle attack", "Timing side-channel on AES-NI", "Birthday collision", "Rainbow table lookup"],
+        answer: 0
+      },
       {
         category: "Geography",
-        q: "What is the capital city of France, famous for the Eiffel Tower and the Louvre?",
-        options: ["Lyon", "Paris", "Marseille", "Nice"],
-        answer: 1
-      },
-      {
-        category: "Pop Culture",
-        q: "What does the popular video abbreviation 'GRWM' stand for on social media?",
-        options: ["Get Ready With Me", "Great Recipes With Meat", "Go Run With Music", "Game Reviews Weekly Magazine"],
-        answer: 0
+        q: "What is the capital city of Montana?",
+        options: ["Billings", "Missoula", "Helena", "Bozeman"],
+        answer: 2
       },
       {
         category: "Gen Z & Alpha Slang",
@@ -1499,443 +1657,1302 @@
         options: ["The best ever made", "Too scary to watch", "Only available at midnight", "Average or underwhelming"],
         answer: 3
       },
-      {
-        category: "History",
-        q: "Who was the famous ancient Egyptian ruler known for her alliances with Julius Caesar and Mark Antony?",
-        options: ["Nefertiti", "Hatshepsut", "Boudica", "Cleopatra"],
-        answer: 3
-      },
-      {
-        category: "Science & Space",
-        q: "Which planet is the closest to the Sun in our solar system?",
-        options: ["Venus", "Earth", "Mars", "Mercury"],
-        answer: 3
-      },
-      {
-        category: "Animals & Nature",
-        q: "Which striped flying insect produces honey and plays a vital role in pollinating flowers?",
-        options: ["Dragonfly", "Ladybug", "Grasshopper", "Honeybee"],
-        answer: 3
-      },
-      {
-        category: "Movies & TV",
-        q: "In Pixar's 'Ratatouille,' what kind of animal is Remy, who dreams of becoming a Paris chef?",
-        options: ["A mouse", "A squirrel", "A pigeon", "A rat"],
-        answer: 3
-      },
-      {
-        category: "Music",
-        q: "Which Italian Baroque composer wrote the famous set of violin concertos 'The Four Seasons'?",
-        options: ["George Frideric Handel", "Claudio Monteverdi", "Johann Pachelbel", "Antonio Vivaldi"],
-        answer: 3
-      },
-      {
-        category: "Video Games & Tech",
-        q: "What is the small blinking line or arrow on a computer screen that shows your current position?",
-        options: ["Pixel", "Widget", "Router", "Cursor"],
-        answer: 3
-      },
-      {
-        category: "Food & Drinks",
-        q: "Which classic Italian dessert layers espresso-dipped ladyfingers with whipped mascarpone cheese and cocoa?",
-        options: ["Cannoli", "Panna cotta", "Gelato", "Tiramisu"],
-        answer: 3
-      },
-      {
-        category: "Sports & Games",
-        q: "In many martial arts such as karate and taekwondo, what belt color is worn by beginners?",
-        options: ["Blue belt", "Brown belt", "Green belt", "White belt"],
-        answer: 3
-      },
-      {
-        category: "Literature & Mythology",
-        q: "Who is the Roman god of the sea, corresponding to the Greek god Poseidon?",
-        options: ["Mars", "Jupiter", "Vulcan", "Neptune"],
-        answer: 3
-      },
 
-      // --- Round-Robin Batch 17 (193–204) ---
+      // --- Interleaved Batch 17 (197–200: F1, Basketball, Cryptography, Geography) ---
+      {
+        category: "Formula 1",
+        q: "What is the approximate power split between the internal combustion engine (ICE) and electric MGU-K in a 2026 Formula 1 power unit?",
+        options: ["80% ICE / 20% Electric", "50% ICE / 50% Electric", "25% ICE / 75% Electric", "100% Electric"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which French forward was drafted #1 overall by the Atlanta Hawks in the 2024 NBA Draft?",
+        options: ["Alex Sarr", "Zaccharie Risacher", "Tidjane Salaün", "Reed Sheppard"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "How does Grover's quantum algorithm affect symmetric ciphers like AES-128?",
+        options: ["It breaks AES-128 instantly in 1 second", "It halves the effective bit-security via a quadratic search speedup (down to ~64 bits)", "It doubles the key length automatically", "It has zero effect on brute-force search"],
+        answer: 1
+      },
       {
         category: "Geography",
-        q: "Which two countries share the longest continuous international land border in the world?",
-        options: ["Russia and China", "Argentina and Chile", "United States and Canada", "Brazil and Peru"],
-        answer: 2
-      },
-      {
-        category: "Pop Culture",
-        q: "Which Danish toy company produces colorful interlocking plastic bricks loved worldwide?",
-        options: ["Hasbro", "Mattel", "Playmobil", "LEGO"],
-        answer: 3
-      },
-      {
-        category: "Gen Z & Alpha Slang",
-        q: "What does 'valid' mean when someone replies 'That's totally valid' to your point?",
-        options: ["Expired", "Reasonable and understandable", "Too complicated", "Hilarious"],
-        answer: 1
-      },
-      {
-        category: "History",
-        q: "What invention introduced by Johannes Gutenberg around 1440 revolutionized book production in Europe?",
-        options: ["Movable-type printing press", "The steam engine", "The compass", "The telescope"],
-        answer: 0
-      },
-      {
-        category: "Science & Space",
-        q: "What type of stored energy is held inside a stretched rubber band or a boulder at the top of a hill?",
-        options: ["Kinetic energy", "Potential energy", "Thermal energy", "Sound energy"],
-        answer: 1
-      },
-      {
-        category: "Animals & Nature",
-        q: "Which famous dinosaur's Latin name translates to 'tyrant lizard king'?",
-        options: ["Tyrannosaurus rex", "Triceratops", "Stegosaurus", "Velociraptor"],
-        answer: 0
-      },
-      {
-        category: "Movies & TV",
-        q: "What is the name of Captain Jack Sparrow's beloved ship in 'Pirates of the Caribbean'?",
-        options: ["The Flying Dutchman", "The Black Pearl", "The Queen Anne's Revenge", "The Jolly Roger"],
-        answer: 1
-      },
-      {
-        category: "Music",
-        q: "Which percussion instrument consists of tuned wooden bars arranged like a piano keyboard and struck with mallets?",
-        options: ["Xylophone", "Tambourine", "Triangle", "Snare drum"],
-        answer: 0
-      },
-      {
-        category: "Video Games & Tech",
-        q: "In 'Animal Crossing: New Horizons,' what friendly tanuki (raccoon dog) runs Nook Inc. on your island?",
-        options: ["Blathers", "Tom Nook", "K.K. Slider", "Isabelle"],
-        answer: 1
-      },
-      {
-        category: "Food & Drinks",
-        q: "Which fresh fruit is dried in the sun or in dehydrators to make raisins?",
-        options: ["Grapes", "Plums", "Cranberries", "Figs"],
-        answer: 0
-      },
-      {
-        category: "Sports & Games",
-        q: "In standard indoor volleyball, what is the maximum number of touches a team may make before sending the ball over the net?",
-        options: ["Two", "Three", "Four", "Five"],
-        answer: 1
-      },
-      {
-        category: "Literature & Mythology",
-        q: "In J.M. Barrie's 'Peter Pan,' what is the name of the magical island where children never grow up?",
-        options: ["Neverland", "Wonderland", "Oz", "Atlantis"],
-        answer: 0
-      },
-
-      // --- Round-Robin Batch 18 (205–216) ---
-      {
-        category: "Geography",
-        q: "Which large sea separates Southern Europe from Northern Africa?",
-        options: ["Mediterranean Sea", "Baltic Sea", "Red Sea", "Caribbean Sea"],
-        answer: 0
-      },
-      {
-        category: "Pop Culture",
-        q: "In the famous 'This is fine' internet comic meme, what animal is calmly sitting in a burning room with a mug?",
-        options: ["A cat", "A cartoon dog", "A frog", "A duck"],
-        answer: 1
-      },
-      {
-        category: "Gen Z & Alpha Slang",
-        q: "In modern slang, what does 'tea' refer to in the phrase 'spill the tea'?",
-        options: ["Gossip or juicy news", "Hot herbal drinks", "Homework answers", "Sports scores"],
-        answer: 0
-      },
-      {
-        category: "History",
-        q: "Which explorer led the 1519 Spanish expedition that achieved the first circumnavigation of the Earth?",
-        options: ["Marco Polo", "Christopher Columbus", "Ferdinand Magellan", "Vasco da Gama"],
-        answer: 2
-      },
-      {
-        category: "Science & Space",
-        q: "Which layer of Earth's atmosphere contains the ozone layer that shields us from ultraviolet radiation?",
-        options: ["Stratosphere", "Troposphere", "Mesosphere", "Exosphere"],
-        answer: 0
-      },
-      {
-        category: "Animals & Nature",
-        q: "Which marine invertebrate typically has five arms and can regenerate a lost limb?",
-        options: ["Jellyfish", "Sea urchin", "Starfish (sea star)", "Clam"],
-        answer: 2
-      },
-      {
-        category: "Movies & TV",
-        q: "In Disney-Pixar's 'Coco,' which traditional Mexican holiday is celebrated during Miguel's journey?",
-        options: ["Día de los Muertos (Day of the Dead)", "Cinco de Mayo", "Las Posadas", "Carnaval"],
-        answer: 0
-      },
-      {
-        category: "Music",
-        q: "Which British vocalist sang the chart-topping hits 'Rolling in the Deep' and 'Hello'?",
-        options: ["Amy Winehouse", "Dua Lipa", "Adele", "Ellie Goulding"],
-        answer: 2
-      },
-      {
-        category: "Video Games & Tech",
-        q: "What does the common file extension 'PDF' stand for?",
-        options: ["Portable Document Format", "Personal Data File", "Printed Digital Folder", "Public Domain Form"],
-        answer: 0
-      },
-      {
-        category: "Food & Drinks",
-        q: "Which traditional beverage is brewed by steeping cured leaves of the Camellia sinensis plant in hot water?",
-        options: ["Lemonade", "Cocoa", "Tea", "Horchata"],
-        answer: 2
-      },
-      {
-        category: "Sports & Games",
-        q: "Which famous multi-stage bicycle race takes place every summer primarily in France?",
-        options: ["Tour de France", "Giro d'Italia", "Vuelta a España", "Paris-Roubaix"],
-        answer: 0
-      },
-      {
-        category: "Literature & Mythology",
-        q: "Which brilliant fictional detective created by Sir Arthur Conan Doyle lived at 221B Baker Street?",
-        options: ["Hercule Poirot", "Nancy Drew", "Sherlock Holmes", "Philip Marlowe"],
-        answer: 2
-      },
-
-      // --- Round-Robin Batch 19 (217–228) ---
-      {
-        category: "Geography",
-        q: "What is the tallest uninterrupted waterfall in the world, located in Canaima National Park in Venezuela?",
-        options: ["Niagara Falls", "Victoria Falls", "Iguazu Falls", "Angel Falls"],
-        answer: 3
-      },
-      {
-        category: "Pop Culture",
-        q: "Which annual New Year's Eve celebration in Manhattan features a glowing crystal sphere descending at midnight?",
-        options: ["Central Park Fireworks", "Times Square Ball Drop", "Brooklyn Bridge Gala", "Hudson River Parade"],
-        answer: 1
-      },
-      {
-        category: "Gen Z & Alpha Slang",
-        q: "If someone 'understood the assignment,' what did they do?",
-        options: ["Turned in their math worksheet early", "Asked for extra credit", "Delivered exactly what was needed and nailed it", "Forgot what to bring"],
-        answer: 2
-      },
-      {
-        category: "History",
-        q: "In which American city was the U.S. Declaration of Independence debated and signed in 1776?",
-        options: ["Boston", "Philadelphia", "New York City", "Williamsburg"],
-        answer: 1
-      },
-      {
-        category: "Science & Space",
-        q: "What is the two-letter chemical symbol for gold on the periodic table?",
-        options: ["Go", "Gd", "Au", "Ag"],
-        answer: 2
-      },
-      {
-        category: "Animals & Nature",
-        q: "What is the largest species of wild big cat in the world?",
-        options: ["African lion", "Tiger", "Jaguar", "Snow leopard"],
-        answer: 1
-      },
-      {
-        category: "Movies & TV",
-        q: "Which 1980s sci-fi adventure film features a time-traveling DeLorean built by Doc Brown?",
-        options: ["Ghostbusters", "E.T. the Extra-Terrestrial", "Back to the Future", "The Goonies"],
-        answer: 2
-      },
-      {
-        category: "Music",
-        q: "In a standard drum kit, what are the large round bronze discs played with drumsticks called?",
-        options: ["Tom-toms", "Cymbals", "Bongos", "Cowbells"],
-        answer: 1
-      },
-      {
-        category: "Video Games & Tech",
-        q: "Which popular battle royale game drops players from a flying Battle Bus onto an island?",
-        options: ["Apex Legends", "Overwatch", "Fortnite", "Splatoon"],
-        answer: 2
-      },
-      {
-        category: "Food & Drinks",
-        q: "What legume is mashed with tahini, lemon juice, and garlic to make traditional Middle Eastern hummus?",
-        options: ["Black beans", "Chickpeas", "Lentils", "Kidney beans"],
-        answer: 1
-      },
-      {
-        category: "Sports & Games",
-        q: "In a standard game of Scrabble, how many letter tiles does each player keep on their rack at a time?",
-        options: ["Five", "Six", "Seven", "Eight"],
-        answer: 2
-      },
-      {
-        category: "Literature & Mythology",
-        q: "In Dr. Seuss's 'Green Eggs and Ham,' what is the name of the persistent character offering the dish?",
-        options: ["The Sneetch", "Sam-I-Am", "Yertle", "Bartholomew"],
+        q: "Which northernmost part of the contiguous 48 United States is separated from the rest of Minnesota by Lake of the Woods?",
+        options: ["Isle Royale", "The Northwest Angle", "Door Peninsula", "Apostle Islands"],
         answer: 1
       },
 
-      // --- Round-Robin Batch 20 (229–240) ---
+      // --- Interleaved Batch 18 (201–204) ---
       {
-        category: "Geography",
-        q: "Which U.S. state is nicknamed the 'Lone Star State'?",
-        options: ["Oklahoma", "Texas", "Nevada", "Montana"],
-        answer: 1
-      },
-      {
-        category: "Pop Culture",
-        q: "Which bright color dominated fashion and movie theaters during the summer of 2023 alongside the Barbie release?",
-        options: ["Hot pink", "Neon orange", "Mint green", "Lavender"],
-        answer: 0
-      },
-      {
-        category: "Gen Z & Alpha Slang",
-        q: "When someone says a dancer or singer 'ate and left no crumbs,' what do they mean?",
-        options: ["They were hungry on stage", "They forgot the choreography", "They dropped their microphone", "They performed flawlessly"],
-        answer: 3
-      },
-      {
-        category: "History",
-        q: "Which ancient wonder of the world was reputedly built in Babylon with terraced gardens?",
-        options: ["The Lighthouse of Alexandria", "The Colossus of Rhodes", "The Temple of Artemis", "The Hanging Gardens"],
-        answer: 3
-      },
-      {
-        category: "Science & Space",
-        q: "Approximately how many Earth days does it take Earth to complete one full orbit around the Sun?",
-        options: ["24 days", "30 days", "180 days", "365.25 days"],
-        answer: 3
-      },
-      {
-        category: "Animals & Nature",
-        q: "Which gentle white bird is widely recognized as a symbol of peace, often depicted carrying an olive branch?",
-        options: ["Hawk", "Raven", "Seagull", "Dove"],
-        answer: 3
-      },
-      {
-        category: "Movies & TV",
-        q: "In Disney's 'Encanto,' what is the surname of the magical family living inside the lively Casita?",
-        options: ["Rivera", "Guzmán", "Castillo", "Madrigal"],
-        answer: 3
-      },
-      {
-        category: "Music",
-        q: "Which hit Broadway musical tells the untold story of the witches of Oz and features 'Defying Gravity'?",
-        options: ["Hamilton", "The Lion King", "Matilda", "Wicked"],
-        answer: 3
-      },
-      {
-        category: "Video Games & Tech",
-        q: "How many binary bits make up one standard byte of digital data?",
-        options: ["Two", "Four", "Six", "Eight"],
-        answer: 3
-      },
-      {
-        category: "Food & Drinks",
-        q: "Which New England state produces more pure maple syrup than any other U.S. state?",
-        options: ["Maine", "New Hampshire", "Massachusetts", "Vermont"],
-        answer: 3
-      },
-      {
-        category: "Sports & Games",
-        q: "How many interlocking colored rings appear on the official Olympic flag?",
-        options: ["Three", "Four", "Six", "Five"],
-        answer: 3
-      },
-      {
-        category: "Literature & Mythology",
-        q: "In Greek mythology, what half-man, half-bull creature dwelt at the center of the Cretan Labyrinth?",
-        options: ["Centaur", "Cyclops", "Satyr", "Minotaur"],
-        answer: 3
-      },
-
-      // --- Final Batch 21 (241–250: 1 each from the 10 21-question categories) ---
-      {
-        category: "Geography",
-        q: "Which Nordic island nation is famously known as the 'Land of Fire and Ice' for its volcanoes and glaciers?",
-        options: ["Norway", "Greenland", "Iceland", "Finland"],
+        category: "Formula 1",
+        q: "Which driver won the 2026 Spanish Grand Prix held on Madrid's brand-new 'Madring' circuit?",
+        options: ["Carlos Sainz", "Fernando Alonso", "Kimi Antonelli", "Lewis Hamilton"],
         answer: 2
       },
       {
-        category: "Pop Culture",
-        q: "What does the acronym 'ASMR' stand for in popular whisper and soothing-sound videos?",
-        options: ["Audio Studio Music Recording", "Amazing Sound Mixed Rapidly", "Acoustic System Media Relay", "Autonomous Sensory Meridian Response"],
-        answer: 3
-      },
-      {
-        category: "Gen Z & Alpha Slang",
-        q: "In Gen Z and Alpha slang, what is a 'vibe check'?",
-        options: ["Testing a Wi-Fi router", "Checking the mood or energy of a person or place", "Tuning a guitar", "Counting steps on a smartwatch"],
+        category: "Basketball",
+        q: "Which WNBA franchise won the 2024 WNBA Championship by defeating the Minnesota Lynx in a dramatic five-game Finals?",
+        options: ["Las Vegas Aces", "New York Liberty", "Indiana Fever", "Seattle Storm"],
         answer: 1
       },
       {
-        category: "History",
-        q: "Who led India's nonviolent independence movement through peaceful civil disobedience?",
-        options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose", "Rabindranath Tagore"],
+        category: "Cryptography",
+        q: "Which NIST post-quantum signature standard (FIPS 205, formerly SPHINCS+) relies solely on the security of cryptographic hash functions?",
+        options: ["SLH-DSA", "ML-KEM", "Ed448", "ElGamal"],
         answer: 0
       },
       {
-        category: "Science & Space",
-        q: "What optical phenomenon creates a rainbow when sunlight passes through water droplets in the air?",
-        options: ["Magnetic attraction", "Refraction and reflection of light", "Sound wave interference", "Gravitational lensing"],
+        category: "Geography",
+        q: "What is the capital city of Kentucky?",
+        options: ["Louisville", "Lexington", "Frankfort", "Bowling Green"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 19 (205–208) ---
+      {
+        category: "Formula 1",
+        q: "Which Ferrari driver won the 2026 Grand Prix at the Circuit de Barcelona-Catalunya?",
+        options: ["Charles Leclerc", "Lewis Hamilton", "Oliver Bearman", "Carlos Sainz"],
         answer: 1
       },
       {
-        category: "Animals & Nature",
-        q: "What type of specialized plant is a Venus flytrap famous for being?",
-        options: ["Carnivorous plant", "Desert cactus", "Aquatic seaweed", "Parasitic vine"],
-        answer: 0
-      },
-      {
-        category: "Movies & TV",
-        q: "Which classic 1990s sitcom frequently features six friends hanging out at a New York café named Central Perk?",
-        options: ["Seinfeld", "Friends", "Full House", "The Fresh Prince of Bel-Air"],
+        category: "Basketball",
+        q: "Who won the 2024 WNBA Rookie of the Year award after setting the league's single-season assists record with the Indiana Fever?",
+        options: ["Angel Reese", "Caitlin Clark", "Cameron Brink", "Kamilla Cardoso"],
         answer: 1
       },
       {
-        category: "Music",
-        q: "What is the title of the person who stands at the podium and directs a symphony orchestra?",
-        options: ["Conductor", "Concertmaster", "Curator", "Choreographer"],
+        category: "Cryptography",
+        q: "What principle stated in 1883 asserts that a cryptosystem should be secure even if everything about the system, except the key, is public knowledge?",
+        options: ["Kerckhoffs's principle", "Moore's law", "Occam's razor", "Fermat's little theorem"],
         answer: 0
       },
       {
-        category: "Video Games & Tech",
-        q: "What was Atari's 1972 arcade hit that simulated table tennis and became the first commercially successful video game?",
-        options: ["Space Invaders", "Pong", "Asteroids", "Donkey Kong"],
+        category: "Geography",
+        q: "Which tiny exclave of Kentucky is completely surrounded by a bend of the Mississippi River and bordered only by Tennessee and Missouri?",
+        options: ["Kentucky Bend (Bubbleland)", "Land Between the Lakes", "Cumberland Gap", "Mammoth Ridge"],
+        answer: 0
+      },
+
+      // --- Interleaved Batch 20 (209–212) ---
+      {
+        category: "Formula 1",
+        q: "Which driver won the 2026 British Grand Prix at Silverstone by a razor-thin 0.427-second margin?",
+        options: ["Lewis Hamilton", "Lando Norris", "Charles Leclerc", "George Russell"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Which Las Vegas Aces superstar won the 2024 WNBA MVP award unanimously and became the first player in WNBA history to score 1,000 points in a single season?",
+        options: ["Breanna Stewart", "A'ja Wilson", "Napheesa Collier", "Sabrina Ionescu"],
         answer: 1
       },
       {
-        category: "Food & Drinks",
-        q: "What nut provides the signature flavor of traditional sweet marzipan confections?",
-        options: ["Almond", "Hazelnut", "Pistachio", "Pecan"],
+        category: "Cryptography",
+        q: "How does HMAC (Hash-based Message Authentication Code) protect Merkle–Damgård hashes like SHA-256 against length-extension attacks?",
+        options: ["By hashing twice with nested inner (ipad) and outer (opad) key pads", "By encrypting the hash with DES", "By truncating the hash to 8 bits", "By reversing the message string"],
         answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which narrow body of water separates Alaska from Russia by about 53 miles at its closest point?",
+        options: ["Davis Strait", "Bering Strait", "Cook Inlet", "Strait of Juan de Fuca"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 21 (213–216) ---
+      {
+        category: "Formula 1",
+        q: "Which Middle Eastern Grand Prix was canceled on the 2026 Formula 1 calendar?",
+        options: ["Qatar Grand Prix", "Abu Dhabi Grand Prix", "Saudi Arabian Grand Prix", "Bahrain Grand Prix"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Which team won back-to-back WNBA Championships in 2022 and 2023 under head coach Becky Hammon?",
+        options: ["Chicago Sky", "Las Vegas Aces", "Connecticut Sun", "New York Liberty"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "What unique random value is mixed with a user's password before hashing to defeat precomputed rainbow table attacks?",
+        options: ["A salt", "A checksum", "A parity bit", "A public modulus"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state is simultaneously the northernmost, westernmost, AND easternmost state because its islands cross the 180th meridian?",
+        options: ["Hawaii", "Alaska", "Maine", "Washington"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 22 (217–220) ---
+      {
+        category: "Formula 1",
+        q: "By how much was the minimum car weight reduced under the 2026 Formula 1 regulations compared to 2025?",
+        options: ["10 kg lighter", "30 kg lighter", "65 kg lighter", "5 kg lighter"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Memphis Grizzlies forward won the 2022–23 NBA Defensive Player of the Year award?",
+        options: ["Brook Lopez", "Jaren Jackson Jr.", "Evan Mobley", "Bam Adebayo"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which memory-hard password hashing function won the 2015 Password Hashing Competition and is recommended by OWASP?",
+        options: ["MD5", "SHA-1", "Argon2", "CRC32"],
+        answer: 2
+      },
+      {
+        category: "Geography",
+        q: "Which South American country has two official capitals: Sucre (judicial) and La Paz (seat of government)?",
+        options: ["Peru", "Ecuador", "Bolivia", "Paraguay"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 23 (221–224) ---
+      {
+        category: "Formula 1",
+        q: "Which power unit manufacturer supplied engines to the new Cadillac F1 Team during its debut 2026 season?",
+        options: ["Mercedes", "Ferrari", "Honda", "Red Bull Ford"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Orlando Magic forward won the 2022–23 NBA Rookie of the Year award?",
+        options: ["Jalen Williams", "Walker Kessler", "Paolo Banchero", "Bennedict Mathurin"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "According to the birthday paradox, roughly how many hash evaluations are needed to find a collision in an n-bit cryptographic hash function?",
+        options: ["2^n", "2^(n/2)", "n^2", "2n"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which Siberian lake in Russia is the deepest and oldest freshwater lake on Earth, holding about 20% of the world's unfrozen surface fresh water?",
+        options: ["Lake Ladoga", "Lake Baikal", "Lake Balkhash", "Lake Onega"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 24 (225–228) ---
+      {
+        category: "Formula 1",
+        q: "What feature on the steering wheel allows a 2026 Formula 1 driver to deploy maximum battery power at any point on the lap to attack or defend?",
+        options: ["Launch Lever", "Boost Button", "DRS Flap", "Pit Limiter"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "In October 2024, LeBron James and which of his sons became the first father-son duo to play together in an NBA regular-season game?",
+        options: ["Bryce James", "Bronny James", "LeBron Jr. II", "Zhuri James"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "What tree-based data structure of cryptographic hashes allows efficient O(log n) verification of whether a transaction or file belongs to a large dataset?",
+        options: ["Merkle tree", "Red-black tree", "Huffman tree", "B-tree"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "What is the capital city of Washington State?",
+        options: ["Seattle", "Tacoma", "Olympia", "Spokane"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 25 (229–232) ---
+      {
+        category: "Formula 1",
+        q: "Kimi Antonelli won eight Grands Prix in his 2026 championship campaign, including Monaco, Monza, Miami, and which prestigious Japanese circuit?",
+        options: ["Fuji Speedway", "Suzuka", "Motegi", "Okayama"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which San Antonio Spurs legend coached the team for 29 seasons and stepped down from coaching in 2025 as the NBA's all-time winningest coach?",
+        options: ["Pat Riley", "Phil Jackson", "Gregg Popovich", "Steve Kerr"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "In 1976, which two cryptographers published 'New Directions in Cryptography,' introducing the first practical public-key exchange protocol?",
+        options: ["Whitfield Diffie and Martin Hellman", "Alan Turing and Gordon Welchman", "Ron Rivest and Adi Shamir", "Claude Shannon and Norbert Wiener"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which major European river flows through 10 countries—more countries than any other river in the world?",
+        options: ["Rhine", "Danube", "Volga", "Elbe"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 26 (233–236) ---
+      {
+        category: "Formula 1",
+        q: "Which McLaren driver won the 2026 Hungarian, Dutch (Zandvoort), and São Paulo Grands Prix?",
+        options: ["Oscar Piastri", "Lando Norris", "Pato O'Ward", "Gabriel Bortoleto"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Denver Nuggets guard hit numerous clutch shots during Denver's 2023 title run and signed a max extension in 2024?",
+        options: ["Jamal Murray", "Michael Porter Jr.", "Aaron Gordon", "Kentavious Caldwell-Pope"],
+        answer: 0
+      },
+      {
+        category: "Cryptography",
+        q: "What does 'AEAD' stand for in modern symmetric encryption modes like AES-GCM and ChaCha20-Poly1305?",
+        options: ["Authenticated Encryption with Associated Data", "Advanced Elliptic Algorithm Design", "Asymmetric Encrypted Access Domain", "Automated Entropy Allocation Device"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which two U.S. states have borders formed entirely by straight lines of latitude and longitude, making them pure four-sided rectangles?",
+        options: ["Kansas and Nebraska", "Colorado and Wyoming", "Utah and New Mexico", "North Dakota and South Dakota"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 27 (237–240) ---
+      {
+        category: "Formula 1",
+        q: "Max Verstappen won four Grands Prix in 2026: Malaysia (relocated Bahrain GP), Singapore, Las Vegas, and which high-altitude North American race?",
+        options: ["Austin (US GP)", "Montreal (Canada)", "Mexico City", "Miami"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Which Boston Celtics point guard won Olympic gold with Team USA in Paris 2024 just weeks after winning the 2024 NBA Championship?",
+        options: ["Jrue Holiday", "Payton Pritchard", "Marcus Smart", "Malcolm Brogdon"],
+        answer: 0
+      },
+      {
+        category: "Cryptography",
+        q: "In RSA public-key encryption, the security of deriving the private key from the public modulus N relies on the computational difficulty of what math problem?",
+        options: ["Factoring N into two large prime numbers", "Finding the square root of 2", "Solving linear equations", "Sorting prime numbers"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which transcontinental city straddles both Europe and Asia across the Bosporus Strait?",
+        options: ["Athens", "Istanbul", "Cairo", "Baku"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 28 (241–244) ---
+      {
+        category: "Formula 1",
+        q: "Which driver won the 2026 Chinese Grand Prix in Shanghai, one of his eight victories on the way to the world title?",
+        options: ["George Russell", "Kimi Antonelli", "Max Verstappen", "Charles Leclerc"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Who hit an iconic buzzer-beating step-back jumper in Game 2 of the 2024 Western Conference Finals for the Dallas Mavericks against Minnesota?",
+        options: ["Kyrie Irving", "Luka Dončić", "P.J. Washington", "Dereck Lively II"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "In a Zero-Knowledge Proof, what property guarantees that a cheating prover cannot convince the verifier of a false statement except with negligible probability?",
+        options: ["Soundness", "Completeness", "Zero-knowledge", "Malleability"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "What is the capital city of Missouri?",
+        options: ["St. Louis", "Kansas City", "Jefferson City", "Springfield"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 29 (245–248) ---
+      {
+        category: "Formula 1",
+        q: "What type of fuel became mandatory across all Formula 1 cars starting in the 2026 season?",
+        options: ["100% sustainable fuel", "10% ethanol blend (E10)", "Unleaded racing diesel", "Liquid hydrogen"],
+        answer: 0
+      },
+      {
+        category: "Basketball",
+        q: "Which Team USA sharpshooter hit four consecutive three-pointers in the final minutes of the 2024 Paris Olympic gold medal game against France?",
+        options: ["Kevin Durant", "Stephen Curry", "Devin Booker", "Anthony Edwards"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "How does Julius Caesar's classic substitution cipher transform plaintext letters?",
+        options: ["Shifts each letter by a fixed number of positions (e.g., 3 places)", "Reverses every paragraph", "Uses a rotating mechanical plugboard", "Converts text into Morse code"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which narrow shipping channel between the Malay Peninsula and the Indonesian island of Sumatra connects the Indian Ocean and the South China Sea?",
+        options: ["Strait of Hormuz", "Strait of Malacca", "Sunda Strait", "Torres Strait"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 30 (249–252) ---
+      {
+        category: "Formula 1",
+        q: "Which Canadian city hosted the 2026 Canadian Grand Prix, won by Kimi Antonelli?",
+        options: ["Toronto", "Vancouver", "Montreal", "Calgary"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Which Indiana Pacers All-Star guard led his team to the 2025 NBA Finals after a thrilling Eastern Conference playoff run?",
+        options: ["Tyrese Haliburton", "Pascal Siakam", "Myles Turner", "Bennedict Mathurin"],
+        answer: 0
+      },
+      {
+        category: "Cryptography",
+        q: "What property of a cryptographic commitment scheme ensures that once you commit to a value, you cannot later change your mind and open it to a different value?",
+        options: ["Binding", "Hiding", "Non-repudiation", "Forward secrecy"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which famous border town straddles Belgium (Baarle-Hertog) and the Netherlands (Baarle-Nassau) with more than 20 patchwork enclaves?",
+        options: ["Baarle", "Maastricht", "Eindhoven", "Bruges"],
+        answer: 0
+      },
+
+      // --- Interleaved Batch 31 (253–256) ---
+      {
+        category: "Formula 1",
+        q: "Who won the 2026 Miami Grand Prix, marking another triumph in his breakthrough championship season?",
+        options: ["Lando Norris", "Kimi Antonelli", "Charles Leclerc", "Oscar Piastri"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "In the 2023 NBA Draft, who was selected #1 overall by the San Antonio Spurs?",
+        options: ["Brandon Miller", "Scoot Henderson", "Victor Wembanyama", "Amen Thompson"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "Which stream cipher designed by Daniel J. Bernstein is paired with the Poly1305 authenticator in TLS 1.3 as a fast software alternative to AES-GCM?",
+        options: ["ChaCha20", "RC4", "Salsa8", "IDEA"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "What is the highest mountain peak in North America, located in Alaska at 20,310 feet?",
+        options: ["Mount Rainier", "Denali", "Mount Logan", "Mount Elbert"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 32 (257–260) ---
+      {
+        category: "Formula 1",
+        q: "Which Formula 1 driver holds the all-time record for the most career Grand Prix pole positions (over 100)?",
+        options: ["Michael Schumacher", "Ayrton Senna", "Lewis Hamilton", "Sebastian Vettel"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Who won the 2023–24 NBA Most Improved Player award while starring as a guard for the Philadelphia 76ers?",
+        options: ["Coby White", "Tyrese Maxey", "Alperen Şengün", "Jalen Williams"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "What is a 'side-channel attack' in cryptography?",
+        options: ["Exploiting physical leaks like timing, power consumption, or electromagnetic emissions rather than breaking the math", "Guessing 'password123'", "Intercepting fiber-optic cables underwater", "Deleting the database"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which desert along the Pacific coast of northern Chile is the driest non-polar desert in the world?",
+        options: ["Patagonian Desert", "Atacama Desert", "Sechura Desert", "Monte Desert"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 33 (261–264) ---
+      {
+        category: "Formula 1",
+        q: "Which historic Italian circuit is nicknamed 'The Temple of Speed' and saw Kimi Antonelli win in front of his home fans in 2026?",
+        options: ["Imola", "Mugello", "Monza", "Misano"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "Which New York Knicks guard finished top-5 in 2023–24 NBA MVP voting after scoring 61 points in a single game against San Antonio?",
+        options: ["Julius Randle", "Jalen Brunson", "Donte DiVincenzo", "OG Anunoby"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "What is the block size in bits of the Advanced Encryption Standard (AES), regardless of whether a 128-, 192-, or 256-bit key is used?",
+        options: ["64 bits", "128 bits", "256 bits", "512 bits"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "In which U.S. state does the Mississippi River begin at Lake Itasca?",
+        options: ["Wisconsin", "Minnesota", "Iowa", "North Dakota"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 34 (265–268) ---
+      {
+        category: "Formula 1",
+        q: "Which two drivers are tied for the all-time Formula 1 record of seven World Drivers' Championships?",
+        options: ["Ayrton Senna and Alain Prost", "Michael Schumacher and Lewis Hamilton", "Juan Manuel Fangio and Sebastian Vettel", "Niki Lauda and Max Verstappen"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Minnesota Timberwolves guard led his team to back-to-back Western Conference Finals appearances in 2024 and 2025?",
+        options: ["Karl-Anthony Towns", "Anthony Edwards", "Mike Conley", "Naz Reid"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "Which group of Polish mathematicians—Marian Rejewski, Jerzy Różycki, and Henryk Zygalski—first broke the German Enigma cipher in the 1930s?",
+        options: ["The Polish Cipher Bureau (Biuro Szyfrów)", "Bletchley Park Hut 6", "The Venona Project", "The Navajo Code Talkers"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "What is the smallest U.S. national park by land area, located in St. Louis, Missouri?",
+        options: ["Hot Springs National Park", "Gateway Arch National Park", "Indiana Dunes National Park", "Virgin Islands National Park"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 35 (269–272) ---
+      {
+        category: "Formula 1",
+        q: "Which prestigious Formula 1 race is held through the narrow harbor streets of Monte Carlo?",
+        options: ["Singapore Grand Prix", "Monaco Grand Prix", "Baku Grand Prix", "Miami Grand Prix"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Oklahoma City Thunder forward/center missed most of his first year due to injury before anchoring OKC's 2025 championship defense?",
+        options: ["Isaiah Hartenstein", "Chet Holmgren", "Luguentz Dort", "Alex Caruso"],
+        answer: 1
+      },
+      {
+        category: "Cryptography",
+        q: "In public-key infrastructure (PKI), what digital document binds a public key to an entity's identity and is signed by a Certificate Authority?",
+        options: ["X.509 certificate", "PGP keyserver", "Diffie–Hellman group", "S-box"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which European microstate is an enclave completely surrounded by Italy and claims to be the world's oldest surviving republic?",
+        options: ["Andorra", "Monaco", "San Marino", "Liechtenstein"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 36 (273–276: completes 36 Cryptography) ---
+      {
+        category: "Formula 1",
+        q: "How many Championship points are awarded to the winner of a standard Formula 1 Grand Prix?",
+        options: ["20 points", "25 points", "30 points", "15 points"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Who won the 2023–24 NBA Sixth Man of the Year award playing center/forward for the Minnesota Timberwolves?",
+        options: ["Malik Monk", "Bobby Portis", "Naz Reid", "Norman Powell"],
+        answer: 2
+      },
+      {
+        category: "Cryptography",
+        q: "What does 'End-to-End Encryption' (E2EE) ensure in a messaging app?",
+        options: ["Only the sender and intended recipient can read message contents—not even the server provider", "Messages are deleted every 5 seconds", "Messages are sent without internet", "Only government servers hold the key"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state is nicknamed 'The Last Frontier'?",
+        options: ["Montana", "Wyoming", "Alaska", "Idaho"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 37 (277–279: F1, Basketball, Geography) ---
+      {
+        category: "Formula 1",
+        q: "Which driver won the 2026 Qatar Grand Prix at Lusail, sealing the eighth victory of his championship year?",
+        options: ["Max Verstappen", "Kimi Antonelli", "Oscar Piastri", "George Russell"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which player won the 2024–25 NBA Sixth Man of the Year award playing guard for the Boston Celtics?",
+        options: ["Payton Pritchard", "Malik Beasley", "Ty Jerome", "Naz Reid"],
+        answer: 0
+      },
+      {
+        category: "Geography",
+        q: "Which turbulent body of water lies between the southern tip of South America (Cape Horn) and Antarctica?",
+        options: ["Bass Strait", "Drake Passage", "Strait of Magellan", "Mozambique Channel"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 38 (280–282) ---
+      {
+        category: "Formula 1",
+        q: "Which team's cars are famously painted in 'Rosso Corsa' (racing red) and nicknamed 'The Prancing Horse'?",
+        options: ["Aston Martin", "Scuderia Ferrari", "Alfa Romeo", "Haas"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "In February 2023, LeBron James broke whose 38-year-old NBA all-time career scoring record of 38,387 points?",
+        options: ["Karl Malone", "Kobe Bryant", "Kareem Abdul-Jabbar", "Michael Jordan"],
+        answer: 2
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. national park established in 1872 is widely recognized as the world's first national park?",
+        options: ["Yosemite", "Yellowstone", "Sequoia", "Grand Canyon"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 39 (283–285) ---
+      {
+        category: "Formula 1",
+        q: "In Formula 1, what flag is waved at the finish line to signal the end of a practice session, qualifying, or race?",
+        options: ["Red flag", "Yellow flag", "Black-and-white checkered flag", "Blue flag"],
+        answer: 2
+      },
+      {
+        category: "Basketball",
+        q: "How long is the NBA shot clock, which requires the offensive team to attempt a field goal before it expires?",
+        options: ["30 seconds", "24 seconds", "35 seconds", "20 seconds"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "What is the capital city of North Dakota?",
+        options: ["Fargo", "Grand Forks", "Bismarck", "Minot"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 40 (286–288) ---
+      {
+        category: "Formula 1",
+        q: "Which Japanese circuit features the famous high-speed '130R' corner and a unique figure-eight layout?",
+        options: ["Fuji Speedway", "Suzuka Circuit", "Twin Ring Motegi", "Okayama"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Miami Heat star led the 8th-seeded Heat on a Cinderella run to the 2023 NBA Finals?",
+        options: ["Bam Adebayo", "Jimmy Butler", "Tyler Herro", "Kyle Lowry"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which artificial sea-level waterway in Egypt connects the Mediterranean Sea to the Red Sea?",
+        options: ["Panama Canal", "Suez Canal", "Kiel Canal", "Corinth Canal"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 41 (289–291) ---
+      {
+        category: "Formula 1",
+        q: "Which Australian driver raced alongside Lando Norris at McLaren in the 2026 Formula 1 season?",
+        options: ["Jack Doohan", "Oscar Piastri", "Daniel Ricciardo", "Liam Lawson"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which Golden State Warriors guard became the first player in NBA history to surpass 3,500 and 4,000 career regular-season three-pointers?",
+        options: ["Klay Thompson", "Stephen Curry", "James Harden", "Damian Lillard"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state is home to Acadia National Park and is famous for its rocky Atlantic coastline and wild blueberries?",
+        options: ["Vermont", "New Hampshire", "Maine", "Massachusetts"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 42 (292–294: completes 42 Basketball) ---
+      {
+        category: "Formula 1",
+        q: "What color flag is shown to a slower F1 car to warn them that a faster car is approaching to lap them?",
+        options: ["Green flag", "Blue flag", "White flag", "Orange-and-black flag"],
+        answer: 1
+      },
+      {
+        category: "Basketball",
+        q: "Which country won the 2023 FIBA Basketball World Cup in Manila by defeating Serbia in the final?",
+        options: ["United States", "Canada", "Germany", "Spain"],
+        answer: 2
+      },
+      {
+        category: "Geography",
+        q: "Which African mountain in Tanzania is the highest peak on the continent and the tallest free-standing mountain above sea level?",
+        options: ["Mount Kenya", "Mount Kilimanjaro", "Mount Meru", "Ras Dashen"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 43 (295–296: F1 & Geography) ---
+      {
+        category: "Formula 1",
+        q: "In 2026 Formula 1 regulations, by how many millimeters were cars narrowed in overall width (from 2,000 mm down to 1,900 mm)?",
+        options: ["50 mm", "100 mm", "250 mm", "10 mm"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "What is the lowest point on Earth's land surface, lying more than 1,400 feet below sea level between Jordan, Israel, and the West Bank?",
+        options: ["Caspian Sea", "Dead Sea", "Lake Assal", "Turpan Depression"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 44 (297–298) ---
+      {
+        category: "Formula 1",
+        q: "Which legendary Brazilian driver won three Formula 1 World Championships (1988, 1990, 1991) and six Monaco Grands Prix?",
+        options: ["Nelson Piquet", "Emerson Fittipaldi", "Ayrton Senna", "Rubens Barrichello"],
+        answer: 2
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state capital is named after President Abraham Lincoln?",
+        options: ["Lincoln, Nebraska", "Springfield, Illinois", "Madison, Wisconsin", "Lansing, Michigan"],
+        answer: 0
+      },
+
+      // --- Interleaved Batch 45 (299–300) ---
+      {
+        category: "Formula 1",
+        q: "Which historic British airfield hosts the British Grand Prix, where Charles Leclerc won a 0.427-second thriller in 2026?",
+        options: ["Brands Hatch", "Donington Park", "Silverstone", "Goodwood"],
+        answer: 2
+      },
+      {
+        category: "Geography",
+        q: "Which large island off the southeastern coast of Africa is the world's fourth-largest island and is famous for lemurs and baobab trees?",
+        options: ["Sri Lanka", "Madagascar", "Borneo", "Sumatra"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 46 (301–302) ---
+      {
+        category: "Formula 1",
+        q: "What is the name of the titanium halo-like safety structure introduced above the F1 cockpit in 2018 that has saved multiple drivers' lives?",
+        options: ["The Canopy", "The Halo", "The Aeroscreen", "The Roll Hoop"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. river forms most of the border between Texas and Mexico?",
+        options: ["Colorado River", "Rio Grande", "Red River", "Pecos River"],
+        answer: 1
+      },
+
+      // --- Interleaved Batch 47 (303–304) ---
+      {
+        category: "Formula 1",
+        q: "Which Canadian billionaire's son drove for Aston Martin alongside Fernando Alonso in 2026?",
+        options: ["Nicholas Latifi", "Lance Stroll", "Jacques Villeneuve", "Robert Wickens"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "What is the capital city of Australia?",
+        options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+        answer: 2
+      },
+
+      // --- Interleaved Batch 48 (305–306: completes 48 Formula 1) ---
+      {
+        category: "Formula 1",
+        q: "Which iconic F1 night race takes place around the Marina Bay Street Circuit, won by Max Verstappen in 2026?",
+        options: ["Las Vegas Grand Prix", "Singapore Grand Prix", "Bahrain Grand Prix", "Abu Dhabi Grand Prix"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which Great Lake is the largest freshwater lake in the world by surface area?",
+        options: ["Lake Huron", "Lake Michigan", "Lake Superior", "Lake Erie"],
+        answer: 2
+      },
+
+      // --- Final Geography Batch 49–52 (307–310: completes 52 Geography & 310 Total) ---
+      {
+        category: "Geography",
+        q: "What is the capital city of Idaho?",
+        options: ["Idaho Falls", "Boise", "Twin Falls", "Coeur d'Alene"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which Central American waterway connects the Atlantic and Pacific Oceans using a system of locks and Gatun Lake?",
+        options: ["Nicaragua Canal", "Panama Canal", "Tehuantepec Canal", "Chagres Waterway"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "Which U.S. state is nicknamed 'The Aloha State' and is made up of volcanic islands in the Pacific Ocean?",
+        options: ["Alaska", "Hawaii", "Florida", "California"],
+        answer: 1
+      },
+      {
+        category: "Geography",
+        q: "What imaginary line of 0 degrees longitude runs through Greenwich, England?",
+        options: ["The Equator", "The Prime Meridian", "The Tropic of Capricorn", "The Arctic Circle"],
+        answer: 1
       }
     ];
 
     /**
-     * Category badge styling map for clean visual differentiation
+     * Category Display Metadata (Colors & Icons)
      */
-    const CATEGORY_STYLES = {
-      "Geography": "bg-sky-50 text-sky-700 border-sky-200/80",
-      "Pop Culture": "bg-pink-50 text-pink-700 border-pink-200/80",
-      "Gen Z & Alpha Slang": "bg-violet-50 text-violet-700 border-violet-200/80",
-      "History": "bg-amber-50 text-amber-800 border-amber-200/80",
-      "Science & Space": "bg-indigo-50 text-indigo-700 border-indigo-200/80",
-      "Animals & Nature": "bg-emerald-50 text-emerald-700 border-emerald-200/80",
-      "Movies & TV": "bg-rose-50 text-rose-700 border-rose-200/80",
-      "Music": "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/80",
-      "Video Games & Tech": "bg-cyan-50 text-cyan-700 border-cyan-200/80",
-      "Food & Drinks": "bg-orange-50 text-orange-700 border-orange-200/80",
-      "Sports & Games": "bg-lime-50 text-lime-800 border-lime-200/80",
-      "Literature & Mythology": "bg-purple-50 text-purple-700 border-purple-200/80"
+    const CATEGORY_META = {
+      "Formula 1": { icon: "🏎️", style: "bg-red-50 text-red-700 border-red-200/80" },
+      "Basketball": { icon: "🏀", style: "bg-orange-50 text-orange-700 border-orange-200/80" },
+      "Cryptography": { icon: "🔐", style: "bg-slate-100 text-slate-800 border-slate-300/80" },
+      "Geography": { icon: "🗺️", style: "bg-sky-50 text-sky-700 border-sky-200/80" },
+      "Gen Z & Alpha Slang": { icon: "🔥", style: "bg-violet-50 text-violet-700 border-violet-200/80" },
+      "Pop Culture": { icon: "✨", style: "bg-pink-50 text-pink-700 border-pink-200/80" },
+      "History": { icon: "🏛️", style: "bg-amber-50 text-amber-800 border-amber-200/80" },
+      "Science & Space": { icon: "🚀", style: "bg-indigo-50 text-indigo-700 border-indigo-200/80" },
+      "Animals & Nature": { icon: "🐾", style: "bg-emerald-50 text-emerald-700 border-emerald-200/80" },
+      "Movies & TV": { icon: "🎬", style: "bg-rose-50 text-rose-700 border-rose-200/80" },
+      "Music": { icon: "🎵", style: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/80" },
+      "Food & Drinks": { icon: "🍕", style: "bg-yellow-50 text-yellow-800 border-yellow-200/80" },
+      "Literature & Mythology": { icon: "📚", style: "bg-purple-50 text-purple-700 border-purple-200/80" }
     };
 
     /**
-     * Application State
+     * =========================================================================
+     * REAL-TIME PROCEDURAL LO-FI CHILLHOP SYNTHESIZER (WEB AUDIO API)
+     * Zero external audio URLs — builds warm Rhodes jazz chords, tape wow/flutter,
+     * stereo delay, dusty vinyl crackle buffer, swung boom-bap drums & sub-bass.
+     * =========================================================================
+     */
+    class LofiChillhopEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.userPausedManually = false;
+        this.vinylEnabled = true;
+        this.volume = 0.38;
+        this.currentTrackKey = 'midnight';
+
+        // Audio Graph Nodes
+        this.masterGain = null;
+        this.masterFilter = null;
+        this.compressor = null;
+        this.delayNode = null;
+        this.delayFeedback = null;
+        this.delayWet = null;
+        this.vinylSource = null;
+        this.vinylGain = null;
+        this.noiseBuffer = null;
+
+        // Sequencer state
+        this.schedulerTimer = null;
+        this.nextNoteTime = 0;
+        this.stepIndex = 0; // 0..15 per bar
+        this.barIndex = 0;  // 0..3 per 4-bar chord loop
+
+        // 3 Cozy Lo-Fi Chillhop Tracks
+        this.tracks = {
+          midnight: {
+            name: 'Midnight Study',
+            bpm: 76,
+            chordFilterHz: 1020,
+            // Fmaj9 -> Em7 -> Dm7 -> Cmaj9
+            chords: [
+              { root: 87.31, fifth: 130.81, notes: [174.61, 220.00, 261.63, 329.63, 392.00] },
+              { root: 82.41, fifth: 123.47, notes: [164.81, 196.00, 246.94, 293.66, 392.00] },
+              { root: 73.42, fifth: 110.00, notes: [146.83, 174.61, 220.00, 261.63, 329.63] },
+              { root: 65.41, fifth: 98.00,  notes: [130.81, 164.81, 196.00, 246.94, 293.66] }
+            ]
+          },
+          tokyo: {
+            name: 'Rainy Tokyo',
+            bpm: 72,
+            chordFilterHz: 860,
+            // Dm9 -> G13sus -> Cmaj9 -> Am9
+            chords: [
+              { root: 73.42, fifth: 110.00, notes: [146.83, 174.61, 220.00, 261.63, 329.63] },
+              { root: 98.00, fifth: 146.83, notes: [174.61, 220.00, 246.94, 329.63, 392.00] },
+              { root: 65.41, fifth: 98.00,  notes: [130.81, 164.81, 196.00, 246.94, 293.66] },
+              { root: 55.00, fifth: 82.41,  notes: [130.81, 164.81, 196.00, 246.94, 329.63] }
+            ]
+          },
+          pitlane: {
+            name: 'Sunset Pitlane',
+            bpm: 82,
+            chordFilterHz: 1240,
+            // Cmaj9 -> Am7 -> Fmaj9 -> G13sus
+            chords: [
+              { root: 65.41, fifth: 98.00,  notes: [130.81, 164.81, 196.00, 246.94, 293.66] },
+              { root: 55.00, fifth: 82.41,  notes: [130.81, 164.81, 196.00, 246.94, 329.63] },
+              { root: 87.31, fifth: 130.81, notes: [174.61, 220.00, 261.63, 329.63, 392.00] },
+              { root: 98.00, fifth: 146.83, notes: [174.61, 220.00, 246.94, 329.63, 392.00] }
+            ]
+          }
+        };
+      }
+
+      initContext() {
+        if (this.ctx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        this.ctx = new AudioContextClass();
+
+        // Master output bus with warm lo-fi lowpass + gentle compressor
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+
+        this.masterFilter = this.ctx.createBiquadFilter();
+        this.masterFilter.type = 'lowpass';
+        this.masterFilter.frequency.setValueAtTime(3400, this.ctx.currentTime);
+        this.masterFilter.Q.setValueAtTime(0.7, this.ctx.currentTime);
+
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.setValueAtTime(-18, this.ctx.currentTime);
+        this.compressor.knee.setValueAtTime(16, this.ctx.currentTime);
+        this.compressor.ratio.setValueAtTime(3.5, this.ctx.currentTime);
+        this.compressor.attack.setValueAtTime(0.015, this.ctx.currentTime);
+        this.compressor.release.setValueAtTime(0.22, this.ctx.currentTime);
+
+        // Warm stereo tape delay send
+        this.delayNode = this.ctx.createDelay(1.0);
+        this.delayNode.delayTime.setValueAtTime(0.34, this.ctx.currentTime);
+
+        const delayFilter = this.ctx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.setValueAtTime(1500, this.ctx.currentTime);
+
+        this.delayFeedback = this.ctx.createGain();
+        this.delayFeedback.gain.setValueAtTime(0.25, this.ctx.currentTime);
+
+        this.delayWet = this.ctx.createGain();
+        this.delayWet.gain.setValueAtTime(0.22, this.ctx.currentTime);
+
+        this.delayNode.connect(delayFilter);
+        delayFilter.connect(this.delayFeedback);
+        this.delayFeedback.connect(this.delayNode);
+        delayFilter.connect(this.delayWet);
+        this.delayWet.connect(this.compressor);
+
+        // Connect main chain
+        this.compressor.connect(this.masterFilter);
+        this.masterFilter.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+
+        // Pre-build reusable noise buffer for drums
+        const bufferSize = this.ctx.sampleRate * 1.5;
+        this.noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = this.noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        // Start continuous looping dusty vinyl crackle layer
+        this.setupVinylCrackle();
+      }
+
+      setupVinylCrackle() {
+        if (!this.ctx) return;
+        const length = this.ctx.sampleRate * 4;
+        const vinylBuf = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+        const output = vinylBuf.getChannelData(0);
+
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          // Soft pink-ish background hiss
+          b0 = 0.99765 * b0 + white * 0.025;
+          b1 = 0.96300 * b1 + white * 0.045;
+          b2 = 0.57000 * b2 + white * 0.095;
+          let sample = (b0 + b1 + b2 + white * 0.04) * 0.12;
+
+          // Sparse warm vinyl dust pops
+          if (Math.random() < 0.00065) {
+            sample += (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.42);
+          }
+          output[i] = sample;
+        }
+
+        const vinylFilter = this.ctx.createBiquadFilter();
+        vinylFilter.type = 'bandpass';
+        vinylFilter.frequency.setValueAtTime(1750, this.ctx.currentTime);
+        vinylFilter.Q.setValueAtTime(0.85, this.ctx.currentTime);
+
+        this.vinylGain = this.ctx.createGain();
+        this.vinylGain.gain.setValueAtTime(this.vinylEnabled && this.isPlaying ? 0.055 : 0, this.ctx.currentTime);
+
+        this.vinylSource = this.ctx.createBufferSource();
+        this.vinylSource.buffer = vinylBuf;
+        this.vinylSource.loop = true;
+
+        this.vinylSource.connect(vinylFilter);
+        vinylFilter.connect(this.vinylGain);
+        this.vinylGain.connect(this.masterGain);
+        this.vinylSource.start(0);
+      }
+
+      start() {
+        this.initContext();
+        if (!this.ctx) return;
+
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        if (this.isPlaying) return;
+
+        this.isPlaying = true;
+        this.nextNoteTime = this.ctx.currentTime + 0.06;
+        this.stepIndex = 0;
+        this.barIndex = 0;
+
+        if (this.vinylGain) {
+          this.vinylGain.gain.setTargetAtTime(this.vinylEnabled ? 0.055 : 0, this.ctx.currentTime, 0.15);
+        }
+
+        this.schedulerTimer = window.setInterval(() => this.scheduler(), 25);
+        updateMusicUI();
+      }
+
+      stop(manual = true) {
+        if (manual) {
+          this.userPausedManually = true;
+        }
+        this.isPlaying = false;
+        if (this.schedulerTimer) {
+          clearInterval(this.schedulerTimer);
+          this.schedulerTimer = null;
+        }
+        if (this.vinylGain && this.ctx) {
+          this.vinylGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08);
+        }
+        updateMusicUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop(true);
+        } else {
+          this.userPausedManually = false;
+          this.start();
+        }
+      }
+
+      setTrack(trackKey) {
+        if (this.tracks[trackKey]) {
+          this.currentTrackKey = trackKey;
+        }
+      }
+
+      setVinyl(enabled) {
+        this.vinylEnabled = enabled;
+        if (this.vinylGain && this.ctx) {
+          this.vinylGain.gain.setTargetAtTime(
+            this.vinylEnabled && this.isPlaying ? 0.055 : 0,
+            this.ctx.currentTime,
+            0.1
+          );
+        }
+      }
+
+      setVolume(val0to100) {
+        this.volume = Math.max(0, Math.min(1, val0to100 / 100));
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+        }
+      }
+
+      scheduler() {
+        if (!this.isPlaying || !this.ctx) return;
+        const lookahead = 0.12; // seconds
+        while (this.nextNoteTime < this.ctx.currentTime + lookahead) {
+          this.scheduleStep(this.stepIndex, this.barIndex, this.nextNoteTime);
+          this.advanceStep();
+        }
+      }
+
+      advanceStep() {
+        const track = this.tracks[this.currentTrackKey];
+        const sixteenthDur = (60 / track.bpm) / 4;
+        this.nextNoteTime += sixteenthDur;
+        this.stepIndex += 1;
+        if (this.stepIndex >= 16) {
+          this.stepIndex = 0;
+          this.barIndex = (this.barIndex + 1) % track.chords.length;
+        }
+      }
+
+      scheduleStep(step, bar, baseTime) {
+        const track = this.tracks[this.currentTrackKey];
+        const sixteenthDur = (60 / track.bpm) / 4;
+        // Apply warm lo-fi swing feel to off-beat 16ths
+        const swingOffset = (step % 2 === 1) ? sixteenthDur * 0.28 : 0;
+        const t = baseTime + swingOffset;
+        const chord = track.chords[bar];
+
+        // 1. Warm Rhodes Jazz Chord on beat 1 (and subtle syncopated re-voicing on step 10 every 2nd bar)
+        if (step === 0) {
+          this.triggerRhodesChord(chord.notes, t, sixteenthDur * 11.5, track.chordFilterHz, 0.085);
+        } else if (step === 10 && bar % 2 === 1) {
+          this.triggerRhodesChord(chord.notes.slice(1), t, sixteenthDur * 5.2, track.chordFilterHz * 0.92, 0.055);
+        }
+
+        // 2. Warm Sub-Bass (root on step 0, fifth/pickup on step 10)
+        if (step === 0) {
+          this.triggerSubBass(chord.root, t, sixteenthDur * 8.5, 0.19);
+        } else if (step === 10) {
+          this.triggerSubBass(chord.fifth, t, sixteenthDur * 4.5, 0.13);
+        }
+
+        // 3. Muted Warm Boom-Bap Kick (steps 0, 7, 10)
+        if (step === 0 || step === 10 || (step === 7 && bar % 2 === 1)) {
+          const kickVel = step === 0 ? 0.34 : 0.22;
+          this.triggerKick(t, kickVel);
+        }
+
+        // 4. Crisp Rimshot / Lo-Fi Snare on beats 2 & 4 (steps 4 & 12)
+        if (step === 4 || step === 12) {
+          this.triggerRimSnare(t, 0.17);
+        }
+
+        // 5. Soft Dusty Closed Hi-Hats (all 8th notes + subtle swung 16th ghost notes)
+        if (step % 2 === 0) {
+          const hatVel = (step % 4 === 2) ? 0.045 : 0.028;
+          this.triggerClosedHat(t, hatVel);
+        } else if (step === 7 || step === 15) {
+          this.triggerClosedHat(t, 0.018);
+        }
+      }
+
+      triggerRhodesChord(freqs, time, duration, filterHz, gainLevel) {
+        const chordFilter = this.ctx.createBiquadFilter();
+        chordFilter.type = 'lowpass';
+        chordFilter.frequency.setValueAtTime(filterHz * 1.25, time);
+        chordFilter.frequency.exponentialRampToValueAtTime(filterHz * 0.72, time + duration);
+        chordFilter.Q.setValueAtTime(1.3, time);
+
+        const chordGain = this.ctx.createGain();
+        chordGain.gain.setValueAtTime(0.0001, time);
+        chordGain.gain.linearRampToValueAtTime(gainLevel, time + 0.045);
+        chordGain.gain.exponentialRampToValueAtTime(gainLevel * 0.55, time + 0.45);
+        chordGain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+        chordFilter.connect(chordGain);
+        chordGain.connect(this.compressor);
+        chordGain.connect(this.delayNode);
+
+        // Subtle tape wow/flutter LFO modulating pitch detune gently
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(0.48, time);
+        lfoGain.gain.setValueAtTime(5.5, time); // ±5.5 cents tape flutter
+        lfo.connect(lfoGain);
+        lfo.start(time);
+        lfo.stop(time + duration + 0.05);
+
+        freqs.forEach((freq, idx) => {
+          // Slight human strumming micro-delay across chord notes
+          const strumTime = time + idx * 0.014;
+
+          // Warm fundamental triangle wave
+          const osc = this.ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, strumTime);
+          lfoGain.connect(osc.detune);
+
+          // Soft Rhodes tine bell overtone (decays quickly)
+          const tineOsc = this.ctx.createOscillator();
+          const tineGain = this.ctx.createGain();
+          tineOsc.type = 'sine';
+          tineOsc.frequency.setValueAtTime(freq * 2, strumTime);
+          tineGain.gain.setValueAtTime(0.18, strumTime);
+          tineGain.gain.exponentialRampToValueAtTime(0.001, strumTime + 0.24);
+
+          osc.connect(chordFilter);
+          tineOsc.connect(tineGain);
+          tineGain.connect(chordFilter);
+
+          osc.start(strumTime);
+          osc.stop(time + duration + 0.05);
+          tineOsc.start(strumTime);
+          tineOsc.stop(strumTime + 0.26);
+        });
+      }
+
+      triggerSubBass(freq, time, duration, level) {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(190, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(level, time + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(time);
+        osc.stop(time + duration + 0.03);
+      }
+
+      triggerKick(time, level) {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(118, time);
+        osc.frequency.exponentialRampToValueAtTime(43, time + 0.11);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(185, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(level, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(time);
+        osc.stop(time + 0.24);
+      }
+
+      triggerRimSnare(time, level) {
+        // 1. Filtered noise burst
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1150, time);
+        bp.Q.setValueAtTime(1.6, time);
+
+        const noiseGain = this.ctx.createGain();
+        noiseGain.gain.setValueAtTime(level, time);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.12);
+
+        noise.connect(bp);
+        bp.connect(noiseGain);
+        noiseGain.connect(this.compressor);
+        noiseGain.connect(this.delayNode);
+
+        noise.start(time);
+        noise.stop(time + 0.14);
+
+        // 2. Warm wooden rim knock
+        const rimOsc = this.ctx.createOscillator();
+        const rimGain = this.ctx.createGain();
+        rimOsc.type = 'triangle';
+        rimOsc.frequency.setValueAtTime(340, time);
+        rimOsc.frequency.exponentialRampToValueAtTime(165, time + 0.045);
+
+        rimGain.gain.setValueAtTime(level * 0.85, time);
+        rimGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+
+        rimOsc.connect(rimGain);
+        rimGain.connect(this.compressor);
+
+        rimOsc.start(time);
+        rimOsc.stop(time + 0.06);
+      }
+
+      triggerClosedHat(time, level) {
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(6200, time);
+
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(10500, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(level, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.032);
+
+        noise.connect(hp);
+        hp.connect(lp);
+        lp.connect(gain);
+        gain.connect(this.compressor);
+
+        noise.start(time);
+        noise.stop(time + 0.04);
+      }
+
+      playSfx(type) {
+        this.initContext();
+        if (!this.ctx) return;
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          if (type === 'correct') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now); // C5
+            osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          } else if (type === 'wrong') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(235, now);
+            osc.frequency.linearRampToValueAtTime(180, now + 0.21);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'finish') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+            osc.start(now);
+            osc.stop(now + 0.44);
+          }
+        } catch (err) {
+          // Ignore restricted audio playback errors
+        }
+      }
+    }
+
+    const lofiEngine = new LofiChillhopEngine();
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE & GAME LOGIC
+     * =========================================================================
      */
     const state = {
-      selectedRoundLength: 250,
+      selectedRoundLength: 'all', // 'all' | 15 | 30 | 100
+      selectedCategory: 'ALL',    // 'ALL' or specific category string
       deck: [],
       currentIndex: 0,
       score: 0,
@@ -1943,65 +2960,11 @@
       bestStreak: 0,
       answeredCount: 0,
       hasAnsweredCurrent: false,
-      soundEnabled: true,
-      categoryStats: {} // { [category]: { correct: number, total: number } }
+      categoryStats: {}
     };
 
     /**
-     * Lightweight Web Audio Synthesizer (No external sound URLs needed)
-     */
-    let audioCtx = null;
-    function playTone(type) {
-      if (!state.soundEnabled) return;
-      try {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === 'correct') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-          osc.start(now);
-          osc.stop(now + 0.28);
-        } else if (type === 'wrong') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.linearRampToValueAtTime(185, now + 0.22);
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (type === 'finish') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.1);
-          osc.frequency.setValueAtTime(783.99, now + 0.2);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-          osc.start(now);
-          osc.stop(now + 0.45);
-        }
-      } catch (err) {
-        // Gracefully ignore audio errors on restricted devices
-      }
-    }
-
-    /**
-     * Fisher-Yates Unbiased In-Place Shuffle
+     * Fisher-Yates Unbiased Shuffle
      */
     function fisherYatesShuffle(array) {
       const copy = array.slice();
@@ -2022,13 +2985,25 @@
     const resultsScreen = document.getElementById('results-screen');
 
     const bankCountBadge = document.getElementById('bank-count-badge');
+    const allLengthPill = document.getElementById('all-length-pill');
     const lengthPills = document.querySelectorAll('.length-pill');
+    const categoryFilterPills = document.getElementById('category-filter-pills');
+
     const playBtn = document.getElementById('play-btn');
     const brandHomeBtn = document.getElementById('brand-home-btn');
-    const soundToggleBtn = document.getElementById('sound-toggle-btn');
-    const soundIcon = document.getElementById('sound-icon');
-    const soundLabel = document.getElementById('sound-label');
 
+    // Lo-Fi Player DOM
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicPlayIcon = document.getElementById('music-play-icon');
+    const musicStatusText = document.getElementById('music-status-text');
+    const eqBars = document.querySelectorAll('#eq-bars .eq-bar');
+    const lofiTrackSelect = document.getElementById('lofi-track-select');
+    const vinylToggleBtn = document.getElementById('vinyl-toggle-btn');
+    const vinylDot = document.getElementById('vinyl-dot');
+    const lofiVolumeSlider = document.getElementById('lofi-volume-slider');
+    const volumeIcon = document.getElementById('volume-icon');
+
+    // Game Screen DOM
     const questionCounter = document.getElementById('question-counter');
     const categoryBadge = document.getElementById('category-badge');
     const scoreDisplay = document.getElementById('score-display');
@@ -2050,6 +3025,7 @@
     const nextBtn = document.getElementById('next-btn');
     const nextBtnLabel = document.getElementById('next-btn-label');
 
+    // Results Screen DOM
     const rankEmoji = document.getElementById('rank-emoji');
     const rankTitle = document.getElementById('rank-title');
     const rankDescription = document.getElementById('rank-description');
@@ -2060,6 +3036,121 @@
     const categoryBreakdownGrid = document.getElementById('category-breakdown-grid');
     const playAgainBtn = document.getElementById('play-again-btn');
     const changeLengthBtn = document.getElementById('change-length-btn');
+
+    /**
+     * Update Lo-Fi Music Bar Visuals & Equalizer Animations
+     */
+    function updateMusicUI() {
+      const playing = lofiEngine.isPlaying;
+      musicPlayIcon.textContent = playing ? '⏸' : '▶';
+      musicStatusText.textContent = playing ? 'Lo-Fi On' : 'Lo-Fi Off';
+
+      if (playing) {
+        musicToggleBtn.classList.remove('bg-indigo-50', 'text-indigo-800', 'border-indigo-200/80');
+        musicToggleBtn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+      } else {
+        musicToggleBtn.classList.add('bg-indigo-50', 'text-indigo-800', 'border-indigo-200/80');
+        musicToggleBtn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+      }
+
+      const animClasses = ['animate-eq-1', 'animate-eq-2', 'animate-eq-3', 'animate-eq-4'];
+      eqBars.forEach((bar, idx) => {
+        if (playing) {
+          bar.classList.remove('bg-indigo-500', 'bg-indigo-600', 'bg-violet-500');
+          bar.classList.add('bg-white', animClasses[idx % animClasses.length]);
+        } else {
+          bar.classList.remove('bg-white', ...animClasses);
+          bar.classList.add('bg-indigo-500');
+        }
+      });
+    }
+
+    /**
+     * Build Optional Category Filter Pills on Start Screen
+     */
+    function renderCategoryFilterPills() {
+      const counts = {};
+      QUESTIONS.forEach((item) => {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      });
+
+      const categories = Object.keys(CATEGORY_META);
+      categoryFilterPills.innerHTML = '';
+
+      // Default 'All Categories Mixed' pill
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.dataset.category = 'ALL';
+      allBtn.className =
+        'cat-filter-pill px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ' +
+        'bg-stone-900 text-white border-stone-900 shadow-xs';
+      allBtn.textContent = `🎲 All Categories Mixed (${QUESTIONS.length})`;
+      categoryFilterPills.appendChild(allBtn);
+
+      categories.forEach((cat) => {
+        const meta = CATEGORY_META[cat];
+        const count = counts[cat] || 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.category = cat;
+        btn.className =
+          'cat-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ' +
+          `${meta.style} opacity-85 hover:opacity-100`;
+        btn.textContent = `${meta.icon} ${cat} (${count})`;
+        categoryFilterPills.appendChild(btn);
+      });
+
+      // Attach click handlers
+      document.querySelectorAll('.cat-filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.selectedCategory = pill.dataset.category;
+          updateCategoryPillHighlights();
+          updateAvailablePoolLabel();
+        });
+      });
+    }
+
+    function updateCategoryPillHighlights() {
+      document.querySelectorAll('.cat-filter-pill').forEach((pill) => {
+        const cat = pill.dataset.category;
+        const isSelected = cat === state.selectedCategory;
+
+        if (cat === 'ALL') {
+          if (isSelected) {
+            pill.className =
+              'cat-filter-pill px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer bg-stone-900 text-white border-stone-900 shadow-xs';
+          } else {
+            pill.className =
+              'cat-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200/70';
+          }
+        } else {
+          const meta = CATEGORY_META[cat];
+          if (isSelected) {
+            pill.className =
+              'cat-filter-pill px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-xs';
+          } else {
+            pill.className =
+              `cat-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${meta.style} opacity-85 hover:opacity-100`;
+          }
+        }
+      });
+    }
+
+    function getFilteredPool() {
+      if (state.selectedCategory === 'ALL') {
+        return QUESTIONS;
+      }
+      return QUESTIONS.filter((q) => q.category === state.selectedCategory);
+    }
+
+    function updateAvailablePoolLabel() {
+      const pool = getFilteredPool();
+      if (state.selectedCategory === 'ALL') {
+        allLengthPill.textContent = `All Mixed (${pool.length})`;
+      } else {
+        allLengthPill.textContent = `All ${state.selectedCategory} (${pool.length})`;
+      }
+    }
 
     /**
      * Switch Visible Screen
@@ -2080,13 +3171,22 @@
     }
 
     /**
-     * Start a New Game Session
+     * Start a New Game Session & Gently Auto-Start Lo-Fi Beat
      */
     function startNewGame() {
-      const shuffledBank = fisherYatesShuffle(QUESTIONS);
-      const count = Math.min(state.selectedRoundLength, shuffledBank.length);
+      // Auto-start Lo-Fi music on first Play click unless user explicitly muted/paused it
+      if (!lofiEngine.isPlaying && !lofiEngine.userPausedManually && lofiEngine.volume > 0) {
+        lofiEngine.start();
+      }
 
-      state.deck = shuffledBank.slice(0, count);
+      const pool = getFilteredPool();
+      const shuffledPool = fisherYatesShuffle(pool);
+      const targetCount =
+        state.selectedRoundLength === 'all'
+          ? shuffledPool.length
+          : Math.min(Number(state.selectedRoundLength), shuffledPool.length);
+
+      state.deck = shuffledPool.slice(0, targetCount);
       state.currentIndex = 0;
       state.score = 0;
       state.streak = 0;
@@ -2101,37 +3201,36 @@
     }
 
     /**
-     * Render Current Question and 4 Option Buttons
+     * Render Current Question & 4 Option Buttons
      */
     function renderCurrentQuestion() {
       const total = state.deck.length;
       const item = state.deck[state.currentIndex];
       state.hasAnsweredCurrent = false;
 
-      // Update header stats
       questionCounter.textContent = `Question ${state.currentIndex + 1} / ${total}`;
       scoreDisplay.textContent = state.score;
       streakDisplay.textContent = state.streak;
 
-      // Update category badge
-      categoryBadge.textContent = item.category;
-      const catClasses = CATEGORY_STYLES[item.category] || "bg-indigo-50 text-indigo-700 border-indigo-200/80";
-      categoryBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${catClasses}`;
+      const meta = CATEGORY_META[item.category] || {
+        icon: '✨',
+        style: 'bg-indigo-50 text-indigo-700 border-indigo-200/80'
+      };
+      categoryBadge.textContent = `${meta.icon} ${item.category}`;
+      categoryBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${meta.style}`;
 
-      // Update progress bar
-      const pct = ((state.currentIndex) / total) * 100;
+      const pct = (state.currentIndex / total) * 100;
       progressBar.style.width = `${Math.max(pct, 1)}%`;
 
-      // Animate question card smoothly
+      // Re-trigger smooth card entrance animation
       questionCard.classList.remove('animate-fade-slide');
-      void questionCard.offsetWidth; // trigger reflow
+      void questionCard.offsetWidth;
       questionCard.classList.add('animate-fade-slide');
 
       questionText.textContent = item.q;
       feedbackArea.classList.add('hidden');
       finishConfirmBar.classList.add('hidden');
 
-      // Render 4 options (A, B, C, D)
       const letters = ['A', 'B', 'C', 'D'];
       optionsContainer.innerHTML = '';
 
@@ -2140,13 +3239,13 @@
         btn.type = 'button';
         btn.dataset.index = idx;
         btn.className =
-          'option-btn w-full min-h-[58px] text-left flex items-center gap-3.5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl ' +
-          'bg-slate-50/90 hover:bg-indigo-50/70 border-2 border-slate-200/90 hover:border-indigo-400 ' +
-          'text-slate-800 font-semibold text-base transition-all duration-150 cursor-pointer ' +
+          'option-btn w-full min-h-[60px] text-left flex items-center gap-3.5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl ' +
+          'bg-stone-50/90 hover:bg-indigo-50/80 border-2 border-stone-200/90 hover:border-indigo-400 ' +
+          'text-stone-800 font-semibold text-base transition-all duration-150 cursor-pointer ' +
           'focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 group';
 
         btn.innerHTML = `
-          <span class="option-letter w-9 h-9 rounded-xl bg-white border border-slate-200 group-hover:border-indigo-300 group-hover:text-indigo-700 flex items-center justify-center text-sm font-extrabold text-slate-600 shrink-0 transition-colors">
+          <span class="option-letter w-9 h-9 rounded-xl bg-white border border-stone-200 group-hover:border-indigo-300 group-hover:text-indigo-700 flex items-center justify-center text-sm font-extrabold text-stone-600 shrink-0 transition-colors">
             ${letters[idx]}
           </span>
           <span class="option-text flex-1 leading-snug">${escapeHtml(optText)}</span>
@@ -2159,7 +3258,7 @@
     }
 
     /**
-     * Handle User Option Pick
+     * Handle Answer Selection & Instant Feedback
      */
     function handleOptionSelect(selectedIndex) {
       if (state.hasAnsweredCurrent) return;
@@ -2170,7 +3269,6 @@
       const isCorrect = selectedIndex === correctIndex;
       const letters = ['A', 'B', 'C', 'D'];
 
-      // Track stats
       state.answeredCount += 1;
       if (!state.categoryStats[item.category]) {
         state.categoryStats[item.category] = { correct: 0, total: 0 };
@@ -2184,28 +3282,26 @@
           state.bestStreak = state.streak;
         }
         state.categoryStats[item.category].correct += 1;
-        playTone('correct');
+        lofiEngine.playSfx('correct');
       } else {
         state.streak = 0;
-        playTone('wrong');
+        lofiEngine.playSfx('wrong');
       }
 
-      // Update live header counters & progress bar
       scoreDisplay.textContent = state.score;
       streakDisplay.textContent = state.streak;
       const completedPct = ((state.currentIndex + 1) / state.deck.length) * 100;
       progressBar.style.width = `${completedPct}%`;
 
-      // Style all 4 buttons and disable interaction
       const optionBtns = optionsContainer.querySelectorAll('.option-btn');
       optionBtns.forEach((btn, idx) => {
         btn.disabled = true;
         btn.classList.remove(
-          'hover:bg-indigo-50/70',
+          'hover:bg-indigo-50/80',
           'hover:border-indigo-400',
           'cursor-pointer',
-          'bg-slate-50/90',
-          'border-slate-200/90'
+          'bg-stone-50/90',
+          'border-stone-200/90'
         );
         btn.classList.add('cursor-default');
 
@@ -2213,33 +3309,29 @@
         const statusIcon = btn.querySelector('.option-status-icon');
 
         if (idx === correctIndex) {
-          // Highlight correct answer in emerald green
           btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950', 'shadow-sm');
-          badge.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
+          badge.classList.remove('bg-white', 'border-stone-200', 'text-stone-600');
           badge.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
           statusIcon.textContent = '✓';
           statusIcon.classList.remove('hidden');
           statusIcon.classList.add('text-emerald-600');
         } else if (idx === selectedIndex && !isCorrect) {
-          // Highlight wrong pick in rose red
           btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-950', 'animate-shake');
-          badge.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
+          badge.classList.remove('bg-white', 'border-stone-200', 'text-stone-600');
           badge.classList.add('bg-rose-600', 'border-rose-600', 'text-white');
           statusIcon.textContent = '✕';
           statusIcon.classList.remove('hidden');
           statusIcon.classList.add('text-rose-600');
         } else {
-          // Dim remaining non-selected options
-          btn.classList.add('bg-slate-50/50', 'border-slate-200/60', 'opacity-60');
+          btn.classList.add('bg-stone-50/50', 'border-stone-200/60', 'opacity-60');
         }
       });
 
-      // Configure Feedback Banner
       if (isCorrect) {
         feedbackIcon.textContent = '🎉';
         feedbackIcon.className = 'w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0';
         feedbackTitle.textContent = state.streak >= 3
-          ? `Awesome! ${state.streak} in a row!`
+          ? `On fire! ${state.streak} in a row!`
           : 'Correct! Nice job!';
         feedbackSubtitle.textContent = `${letters[correctIndex]}: ${item.options[correctIndex]}`;
       } else {
@@ -2249,7 +3341,6 @@
         feedbackSubtitle.textContent = `Correct answer: ${letters[correctIndex]} — ${item.options[correctIndex]}`;
       }
 
-      // Update Next button label if this is the final question
       const isLastQuestion = state.currentIndex >= state.deck.length - 1;
       nextBtnLabel.textContent = isLastQuestion ? 'See Final Results' : 'Next Question';
 
@@ -2257,7 +3348,7 @@
     }
 
     /**
-     * Advance to Next Question or Show Results
+     * Advance to Next Question or Finish Session
      */
     function handleNextQuestion() {
       if (!state.hasAnsweredCurrent) return;
@@ -2271,10 +3362,10 @@
     }
 
     /**
-     * Calculate Rank & Render Final Results Screen
+     * Render Final Results Screen with Rank & Category Breakdown
      */
     function showResultsScreen() {
-      playTone('finish');
+      lofiEngine.playSfx('finish');
 
       const attempted = state.answeredCount;
       const accuracy = attempted > 0 ? Math.round((state.score / attempted) * 100) : 0;
@@ -2283,42 +3374,41 @@
       resultAccuracy.textContent = `${accuracy}%`;
       resultStreak.textContent = `${state.bestStreak} 🔥`;
 
-      // Determine Fun Family-Friendly Rank Title
       let rank = {
-        emoji: '🌟',
-        title: 'Curious Explorer',
-        desc: 'Great warm-up! Every question is a fun new fact learned.'
+        emoji: '🎧',
+        title: 'Lo-Fi Explorer',
+        desc: 'Great chill session! Every question is a new fact unlocked.'
       };
 
       if (attempted === 0) {
         rank = {
-          emoji: '👋',
-          title: 'Quick Peek',
-          desc: 'Ready whenever you want to jump back in for a full round!'
+          emoji: '☕',
+          title: 'Lounge Visitor',
+          desc: 'Enjoy the chillhop beats and jump back into a round anytime!'
         };
       } else if (accuracy >= 90) {
         rank = {
           emoji: '👑',
-          title: 'Grand Trivia Legend',
-          desc: 'Unstoppable! From geography to Gen Z slang, you crushed it!'
+          title: 'Grand Lounge Legend',
+          desc: 'Unstoppable! From 2026 F1 and NBA hoops to post-quantum crypto, you nailed it!'
         };
       } else if (accuracy >= 75) {
         rank = {
           emoji: '🏆',
-          title: 'Certified Brainiac',
-          desc: 'Impressive score! You would be the MVP on any family game night.'
+          title: 'Certified Trivia MVP',
+          desc: 'Impressive accuracy! You would dominate any family trivia night.'
         };
       } else if (accuracy >= 60) {
         rank = {
           emoji: '🚀',
-          title: 'Pop & Fact Whiz',
-          desc: 'Solid performance across a wild mix of trivia categories!'
+          title: 'Chillhop Fact Whiz',
+          desc: 'Strong performance across a wild mix of categories!'
         };
       } else if (accuracy >= 40) {
         rank = {
           emoji: '🎯',
           title: 'Rising Contender',
-          desc: 'Nice effort! You nailed plenty of tricky questions along the way.'
+          desc: 'Solid effort! You picked up plenty of tough points along the way.'
         };
       }
 
@@ -2326,7 +3416,6 @@
       rankTitle.textContent = rank.title;
       rankDescription.textContent = rank.desc;
 
-      // Render Category Breakdown
       const categoriesPlayed = Object.keys(state.categoryStats);
       if (categoriesPlayed.length > 0) {
         categoryBreakdownWrapper.classList.remove('hidden');
@@ -2335,15 +3424,18 @@
         categoriesPlayed.sort().forEach((cat) => {
           const stat = state.categoryStats[cat];
           const catPct = Math.round((stat.correct / stat.total) * 100);
-          const badgeStyle = CATEGORY_STYLES[cat] || 'bg-slate-100 text-slate-700 border-slate-200';
+          const meta = CATEGORY_META[cat] || {
+            icon: '✨',
+            style: 'bg-stone-100 text-stone-700 border-stone-200'
+          };
 
           const card = document.createElement('div');
-          card.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70';
+          card.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50/90 border border-stone-200/70';
           card.innerHTML = `
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border truncate ${badgeStyle}">
-              ${escapeHtml(cat)}
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border truncate ${meta.style}">
+              ${meta.icon} ${escapeHtml(cat)}
             </span>
-            <span class="text-xs font-extrabold text-slate-700 shrink-0">
+            <span class="text-xs font-extrabold text-stone-700 shrink-0">
               ${stat.correct}/${stat.total} (${catPct}%)
             </span>
           `;
@@ -2356,9 +3448,6 @@
       showScreen('results');
     }
 
-    /**
-     * Escape HTML entities safely
-     */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -2369,20 +3458,63 @@
     }
 
     /**
-     * Event Listeners & Initialization
+     * =========================================================================
+     * EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
      */
+    // Lo-Fi Player Controls
+    musicToggleBtn.addEventListener('click', () => {
+      lofiEngine.toggle();
+    });
+
+    lofiTrackSelect.addEventListener('change', (e) => {
+      lofiEngine.setTrack(e.target.value);
+      if (!lofiEngine.isPlaying) {
+        lofiEngine.userPausedManually = false;
+        lofiEngine.start();
+      }
+    });
+
+    vinylToggleBtn.addEventListener('click', () => {
+      const nextState = !lofiEngine.vinylEnabled;
+      lofiEngine.setVinyl(nextState);
+      vinylToggleBtn.setAttribute('aria-pressed', String(nextState));
+      if (nextState) {
+        vinylToggleBtn.classList.remove('bg-stone-100', 'text-stone-500', 'border-stone-200');
+        vinylToggleBtn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200/80');
+        vinylDot.classList.remove('bg-stone-400');
+        vinylDot.classList.add('bg-amber-500');
+      } else {
+        vinylToggleBtn.classList.add('bg-stone-100', 'text-stone-500', 'border-stone-200');
+        vinylToggleBtn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-200/80');
+        vinylDot.classList.add('bg-stone-400');
+        vinylDot.classList.remove('bg-amber-500');
+      }
+    });
+
+    lofiVolumeSlider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      lofiEngine.setVolume(val);
+      if (val === 0) {
+        volumeIcon.textContent = '🔇';
+      } else if (val < 50) {
+        volumeIcon.textContent = '🔉';
+      } else {
+        volumeIcon.textContent = '🔊';
+      }
+    });
+
     // Round-length selector pills
     lengthPills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        const chosenLength = parseInt(pill.dataset.length, 10);
-        state.selectedRoundLength = chosenLength;
+        state.selectedRoundLength = pill.dataset.length;
 
         lengthPills.forEach((btn) => {
           btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm', 'font-bold');
-          btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-white/70', 'font-semibold');
+          btn.classList.add('text-stone-600', 'hover:text-stone-900', 'hover:bg-white/80', 'font-semibold');
         });
 
-        pill.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-white/70', 'font-semibold');
+        pill.classList.remove('text-stone-600', 'hover:text-stone-900', 'hover:bg-white/80', 'font-semibold');
         pill.classList.add('bg-indigo-600', 'text-white', 'shadow-sm', 'font-bold');
       });
     });
@@ -2406,21 +3538,21 @@
       finishConfirmBar.classList.add('hidden');
     });
 
-    // Sound Toggle
-    soundToggleBtn.addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
-      soundLabel.textContent = state.soundEnabled ? 'Sound On' : 'Muted';
-    });
-
-    // Keyboard Support: 1-4 or A-D to answer, Enter/Space to advance
+    // Keyboard Shortcuts: 1-4 / A-D to answer, Enter / Space for next, M for Lo-Fi music toggle
     document.addEventListener('keydown', (e) => {
-      if (gameScreen.classList.contains('hidden')) return;
-
-      // Ignore if modifier keys are held
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
 
       const key = e.key.toLowerCase();
+
+      if (key === 'm') {
+        e.preventDefault();
+        lofiEngine.toggle();
+        return;
+      }
+
+      if (gameScreen.classList.contains('hidden')) return;
 
       if (!state.hasAnsweredCurrent) {
         if (key === '1' || key === 'a') {
@@ -2444,9 +3576,12 @@
       }
     });
 
-    // Initialize bank count display on load
+    // Initialize UI on DOM load
     window.addEventListener('DOMContentLoaded', () => {
-      bankCountBadge.textContent = `${QUESTIONS.length} Verified Questions`;
+      bankCountBadge.textContent = `${QUESTIONS.length} Verified Questions • Chillhop Beats`;
+      renderCategoryFilterPills();
+      updateAvailablePoolLabel();
+      updateMusicUI();
     });
   </script>
 </body>
